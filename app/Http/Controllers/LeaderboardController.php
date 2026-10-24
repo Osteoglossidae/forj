@@ -60,14 +60,15 @@ class LeaderboardController extends Controller
         // Filter Weight Class jika dipilih
         if ($weightClass) {
             match ($weightClass) {
-                'u59'     => $query->where('ranked.bodyweight_at_lift', '<=', 59),
-                'u66'     => $query->whereBetween('ranked.bodyweight_at_lift', [59.01, 66]),
-                'u74'     => $query->whereBetween('ranked.bodyweight_at_lift', [66.01, 74]),
-                'u83'     => $query->whereBetween('ranked.bodyweight_at_lift', [74.01, 83]),
-                'u93'     => $query->whereBetween('ranked.bodyweight_at_lift', [83.01, 93]),
-                'u105'    => $query->whereBetween('ranked.bodyweight_at_lift', [93.01, 105]),
-                '105plus' => $query->where('ranked.bodyweight_at_lift', '>', 105),
-                default   => null,
+                'u55'    => $query->where('ranked.bodyweight_at_lift', '<=', 55),
+                'u60'    => $query->whereBetween('ranked.bodyweight_at_lift', [55.01, 60]),
+                'u65'    => $query->whereBetween('ranked.bodyweight_at_lift', [60.01, 65]),
+                'u70'    => $query->whereBetween('ranked.bodyweight_at_lift', [65.01, 70]),
+                'u75'    => $query->whereBetween('ranked.bodyweight_at_lift', [70.01, 75]),
+                'u80'    => $query->whereBetween('ranked.bodyweight_at_lift', [75.01, 80]),
+                'u85'    => $query->whereBetween('ranked.bodyweight_at_lift', [80.01, 85]),
+                '85plus' => $query->where('ranked.bodyweight_at_lift', '>', 85),
+                default  => null,
             };
         }
 

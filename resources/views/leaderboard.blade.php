@@ -58,13 +58,14 @@
                     <label class="label py-1"><span class="label-text font-semibold">Kelas Berat Badan:</span></label>
                     <select name="weight_class" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
                         <option value="">Semua Kelas</option>
-                        <option value="u59" {{ $weightClass === 'u59' ? 'selected' : '' }}>-59 kg</option>
-                        <option value="u66" {{ $weightClass === 'u66' ? 'selected' : '' }}>-66 kg</option>
-                        <option value="u74" {{ $weightClass === 'u74' ? 'selected' : '' }}>-74 kg</option>
-                        <option value="u83" {{ $weightClass === 'u83' ? 'selected' : '' }}>-83 kg</option>
-                        <option value="u93" {{ $weightClass === 'u93' ? 'selected' : '' }}>-93 kg</option>
-                        <option value="u105" {{ $weightClass === 'u105' ? 'selected' : '' }}>-105 kg</option>
-                        <option value="105plus" {{ $weightClass === '105plus' ? 'selected' : '' }}>105+ kg</option>
+                        <option value="u55" {{ $weightClass === 'u55' ? 'selected' : '' }}>≤ 55 kg</option>
+                        <option value="u60" {{ $weightClass === 'u60' ? 'selected' : '' }}>55.1 - 60 kg</option>
+                        <option value="u65" {{ $weightClass === 'u65' ? 'selected' : '' }}>60.1 - 65 kg</option>
+                        <option value="u70" {{ $weightClass === 'u70' ? 'selected' : '' }}>65.1 - 70 kg</option>
+                        <option value="u75" {{ $weightClass === 'u75' ? 'selected' : '' }}>70.1 - 75 kg</option>
+                        <option value="u80" {{ $weightClass === 'u80' ? 'selected' : '' }}>75.1 - 80 kg</option>
+                        <option value="u85" {{ $weightClass === 'u85' ? 'selected' : '' }}>80.1 - 85 kg</option>
+                        <option value="85plus" {{ $weightClass === '85plus' ? 'selected' : '' }}>85+ kg</option>
                     </select>
                 </div>
 
