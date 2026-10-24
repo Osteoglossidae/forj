@@ -6,7 +6,7 @@
     <div class="mb-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
             <h1 class="text-3xl font-extrabold tracking-tight">
-                🏋️ {{ $currentExercise->name }}
+                {{ $currentExercise->name }}
             </h1>
             @auth
                 <button onclick="exercise_modal.showModal()" class="btn btn-xs btn-outline md:hidden">
@@ -38,8 +38,8 @@
                 <div class="form-control">
                     <label class="label py-1"><span class="label-text font-semibold">Urutkan:</span></label>
                     <select name="sort_by" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
-                        <option value="absolute" {{ $sortBy === 'absolute' ? 'selected' : '' }}>🔥 Absolute Strength (1RM)</option>
-                        <option value="ratio" {{ $sortBy === 'ratio' ? 'selected' : '' }}>⚖️ Bodyweight Ratio (x BB)</option>
+                        <option value="absolute" {{ $sortBy === 'absolute' ? 'selected' : '' }}>Absolute Strength (1RM)</option>
+                        <option value="ratio" {{ $sortBy === 'ratio' ? 'selected' : '' }}>Bodyweight Ratio (x BB)</option>
                     </select>
                 </div>
 
@@ -86,12 +86,12 @@
                 <thead class="bg-base-200 text-xs uppercase tracking-wider">
                     <tr>
                         <th class="w-16 text-center">Rank</th>
-                        <th>Lifter</th>
+                        <th>Nama</th>
                         <th class="text-right">Est. 1RM</th>
-                        <th class="text-right">Angkatan Asli</th>
+                        <th class="text-right">Angkatan</th>
                         <th class="text-right">Berat Badan</th>
                         <th class="text-right">Rasio BB</th>
-                        <th class="text-center">Bukti</th>
+                        <th class="text-center">Doksli</th>
                         <th class="text-center w-16">Aksi</th>
                     </tr>
                 </thead>
@@ -104,11 +104,11 @@
                             <!-- Kolom Ranking dengan Medali -->
                             <td class="text-center font-bold">
                                 @if($rank == 1)
-                                    <div class="badge badge-warning font-black gap-1 text-black">🥇 1</div>
+                                    <div class="badge badge-warning font-black gap-1 text-black">1</div>
                                 @elseif($rank == 2)
-                                    <div class="badge badge-ghost font-bold gap-1">🥈 2</div>
+                                    <div class="badge badge-ghost font-bold gap-1">2</div>
                                 @elseif($rank == 3)
-                                    <div class="badge badge-accent font-bold gap-1 text-black">🥉 3</div>
+                                    <div class="badge badge-accent font-bold gap-1 text-black">3</div>
                                 @else
                                     <span class="text-base-content/60">#{{ $rank }}</span>
                                 @endif
@@ -151,7 +151,7 @@
                             <td class="text-center">
                                 @if($row->youtube_url)
                                     <a href="{{ $row->youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-error text-white">
-                                        ▶ Video
+                                        Tonton
                                     </a>
                                 @else
                                     <span class="text-xs text-base-content/30">-</span>
@@ -215,11 +215,11 @@
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div class="form-control">
                         <label class="label py-1"><span class="label-text font-semibold">Beban (kg):</span></label>
-                        <input type="number" step="0.5" name="weight" placeholder="misal: 100" class="input input-bordered w-full" required min="1" />
+                        <input type="number" step="0.5" name="weight" placeholder="Contoh: 75" class="input input-bordered w-full" required min="1" />
                     </div>
                     <div class="form-control">
                         <label class="label py-1"><span class="label-text font-semibold">Repetisi:</span></label>
-                        <input type="number" name="reps" placeholder="misal: 5" class="input input-bordered w-full" required min="1" max="100" />
+                        <input type="number" name="reps" placeholder="Contoh: 5" class="input input-bordered w-full" required min="1" max="10" />
                     </div>
                 </div>
 
@@ -234,13 +234,13 @@
                 </div>
 
                 <div class="form-control mb-5">
-                    <label class="label py-1"><span class="label-text font-semibold">Link YouTube Bukti (Opsional):</span></label>
-                    <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." class="input input-bordered w-full" />
+                    <label class="label py-1"><span class="label-text font-semibold">Link YouTube Bukti:</span></label>
+                    <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." class="input input-bordered w-full" required />
                 </div>
 
                 <div class="modal-action">
                     <button type="button" class="btn btn-ghost" onclick="log_modal.close()">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Angkatan 🔥</button>
+                    <button type="submit" class="btn btn-primary">Simpan Angkatan</button>
                 </div>
             </form>
         </div>
@@ -266,7 +266,7 @@
 
                 <div class="modal-action">
                     <button type="button" class="btn btn-ghost" onclick="exercise_modal.close()">Batal</button>
-                    <button type="submit" class="btn btn-primary">Buat Gerakan 🚀</button>
+                    <button type="submit" class="btn btn-primary">Buat Gerakan</button>
                 </div>
             </form>
         </div>

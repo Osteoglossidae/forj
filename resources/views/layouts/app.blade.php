@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name', 'Forj') }} - Gym PR & Leaderboard</title>
+    <title>Forj - The Pursuit of Strength</title>
     <!-- DaisyUI & Tailwind CSS CDN (Langsung jalan tanpa install npm) -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,13 +21,12 @@
 
         <div class="flex-none gap-2">
             @auth
-                <!-- Tombol Buka Modal Tambah Gerakan Custom -->
-                <button onclick="exercise_modal.showModal()" class="btn btn-outline btn-sm gap-1 hidden md:flex">
-                    + Gerakan Baru
+                <button onclick="exercise_modal.showModal()" class="btn btn-outline btn-sm sm:btn-md gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                    Gerakan Baru
                 </button>
-
                 <!-- Tombol Buka Modal Input PR -->
-                <button onclick="log_modal.showModal()" class="btn btn-primary btn-sm sm:btn-md gap-2">
+                <button onclick="log_modal.showModal()" class="btn btn-primary btn-sm sm:btn-md gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
                     Catat PR
                 </button>

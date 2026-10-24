@@ -39,7 +39,7 @@ class PersonalRecord extends Model
             return round($weight, 2);
         }
 
-        // Rumus: Weight * (1 + reps / 30)
+        // Rumus Epley
         return round($weight * (1 + ($reps / 30)), 2);
     }
 

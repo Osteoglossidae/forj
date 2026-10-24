@@ -26,7 +26,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/')->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '! 🔥');
+            return redirect()->intended('/')->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
         }
 
         return back()->withErrors([
@@ -47,24 +47,24 @@ class AuthController extends Controller
             'name'       => ['required', 'string', 'max:255'],
             'email'      => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password'   => ['required', 'confirmed', Password::defaults()],
-            'bodyweight' => ['nullable', 'numeric', 'min:20', 'max:300'],
-            'gender'     => ['nullable', 'in:male,female'],
-            'age'        => ['nullable', 'integer', 'min:10', 'max:100'],
+            'bodyweight' => ['required', 'numeric', 'min:20', 'max:300'],
+            'gender'     => ['required', 'in:male,female'],
+            'age'        => ['required', 'integer', 'min:10', 'max:100'],
         ]);
 
         $user = User::create([
             'name'       => $validated['name'],
             'email'      => $validated['email'],
             'password'   => Hash::make($validated['password']),
-            'bodyweight' => $validated['bodyweight'] ?? null,
-            'gender'     => $validated['gender'] ?? null,
-            'age'        => $validated['age'] ?? null,
+            'bodyweight' => $validated['bodyweight'],
+            'gender'     => $validated['gender'],
+            'age'        => $validated['age'],
         ]);
 
         // Otomatis login setelah berhasil mendaftar
         Auth::login($user);
 
-        return redirect('/')->with('success', 'Akun berhasil dibuat! Selamat datang di Forj 🏋️');
+        return redirect('/')->with('success', 'Akun berhasil dibuat! Selamat datang di Forj, ' . $user->name . '!');
     }
 
     // Memproses keluar akun (logout)

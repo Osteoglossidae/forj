@@ -18,9 +18,9 @@ class PersonalRecordController extends Controller
         $validated = $request->validate([
             'exercise_id'        => 'required|exists:exercises,id',
             'weight'             => 'required|numeric|min:1|max:1000',
-            'reps'               => 'required|integer|min:1|max:100',
-            'bodyweight_at_lift' => 'nullable|numeric|min:20|max:300',
-            'youtube_url'        => 'nullable|url|max:255',
+            'reps'               => 'required|integer|min:1|max:10',
+            'bodyweight_at_lift' => 'required|numeric|min:20|max:300',
+            'youtube_url'        => 'required|url|max:255',
         ]);
 
         // Gunakan berat badan dari profil jika tidak diisi saat angkatan
@@ -31,7 +31,7 @@ class PersonalRecordController extends Controller
             'weight'             => $validated['weight'],
             'reps'               => $validated['reps'],
             'bodyweight_at_lift' => $bodyweight,
-            'youtube_url'        => $validated['youtube_url'] ?? null,
+            'youtube_url'        => $validated['youtube_url'],
             'achieved_at'        => now()->toDateString(),
             // calculated_1rm terhitung otomatis dari model PersonalRecord
         ]);
