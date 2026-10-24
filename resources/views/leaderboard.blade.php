@@ -2,18 +2,28 @@
 
 @section('content')
 
-    <!-- Header Gerakan & Tabs -->
+    <!-- Header & Tabs Gerakan -->
     <div class="mb-6">
-        <h1 class="text-3xl font-extrabold tracking-tight mb-3">
-            🏋️ {{ $currentExercise->name }}
-        </h1>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+            <h1 class="text-3xl font-extrabold tracking-tight">
+                🏋️ {{ $currentExercise->name }}
+            </h1>
+            @auth
+                <button onclick="exercise_modal.showModal()" class="btn btn-xs btn-outline md:hidden">
+                    + Tambah Gerakan Baru
+                </button>
+            @endauth
+        </div>
         
         <!-- Tabs Navigasi Antar Gerakan -->
-        <div class="tabs tabs-boxed bg-base-100 p-2 overflow-x-auto whitespace-nowrap flex-nowrap">
+        <div class="tabs tabs-boxed bg-base-100 p-2 overflow-x-auto whitespace-nowrap flex-nowrap border border-base-200">
             @foreach($exercises as $ex)
                 <a href="{{ route('leaderboard.show', ['slug' => $ex->slug]) }}" 
-                   class="tab {{ $currentExercise->id === $ex->id ? 'tab-active font-bold' : '' }}">
+                   class="tab {{ $currentExercise->id === $ex->id ? 'tab-active font-bold text-primary-content' : '' }}">
                     {{ $ex->name }}
+                    @if($ex->is_custom)
+                        <span class="badge badge-xs ml-1 badge-outline">custom</span>
+                    @endif
                 </a>
             @endforeach
         </div>
@@ -26,10 +36,10 @@
                 
                 <!-- Sort Ranking Mode -->
                 <div class="form-control">
-                    <label class="label py-1"><span class="label-text font-semibold">Urutkan Berdasarkan:</span></label>
+                    <label class="label py-1"><span class="label-text font-semibold">Urutkan:</span></label>
                     <select name="sort_by" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
-                        <option value="absolute" {{ $sortBy === 'absolute' ? 'selected' : '' }}>Absolute Strength (1RM Tertinggi)</option>
-                        <option value="ratio" {{ $sortBy === 'ratio' ? 'selected' : '' }}>Bodyweight Ratio (x Berat Badan)</option>
+                        <option value="absolute" {{ $sortBy === 'absolute' ? 'selected' : '' }}>🔥 Absolute Strength (1RM)</option>
+                        <option value="ratio" {{ $sortBy === 'ratio' ? 'selected' : '' }}>⚖️ Bodyweight Ratio (x BB)</option>
                     </select>
                 </div>
 
@@ -78,10 +88,11 @@
                         <th class="w-16 text-center">Rank</th>
                         <th>Lifter</th>
                         <th class="text-right">Est. 1RM</th>
-                        <th class="text-right">Angkatan Terbaik</th>
+                        <th class="text-right">Angkatan Asli</th>
                         <th class="text-right">Berat Badan</th>
                         <th class="text-right">Rasio BB</th>
-                        <th class="text-center">Doksli</th>
+                        <th class="text-center">Bukti</th>
+                        <th class="text-center w-16">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -90,35 +101,40 @@
                             $rank = ($leaderboard->currentPage() - 1) * $leaderboard->perPage() + ($index + 1);
                         @endphp
                         <tr class="hover">
-                            <!-- Kolom Ranking dengan Badge -->
+                            <!-- Kolom Ranking dengan Medali -->
                             <td class="text-center font-bold">
                                 @if($rank == 1)
-                                    <div class="badge badge-warning font-black gap-1 text-black">1</div>
+                                    <div class="badge badge-warning font-black gap-1 text-black">🥇 1</div>
                                 @elseif($rank == 2)
-                                    <div class="badge badge-ghost font-bold gap-1">2</div>
+                                    <div class="badge badge-ghost font-bold gap-1">🥈 2</div>
                                 @elseif($rank == 3)
-                                    <div class="badge badge-accent font-bold gap-1 text-black">3</div>
+                                    <div class="badge badge-accent font-bold gap-1 text-black">🥉 3</div>
                                 @else
                                     <span class="text-base-content/60">#{{ $rank }}</span>
                                 @endif
                             </td>
 
-                            <!-- Nama & Info Lifter -->
+                            <!-- Info Lifter -->
                             <td>
-                                <div class="font-bold text-base">{{ $row->user_name }}</div>
+                                <div class="font-bold text-base flex items-center gap-2">
+                                    {{ $row->user_name }}
+                                    @if(Auth::id() === $row->user_id)
+                                        <span class="badge badge-xs badge-primary">Kamu</span>
+                                    @endif
+                                </div>
                                 <div class="text-xs text-base-content/50 capitalize">
                                     {{ $row->gender ?? 'Lifter' }} • {{ $row->age ? $row->age . ' thn' : '-' }}
                                 </div>
                             </td>
 
-                            <!-- 1RM Hasil Hitung -->
+                            <!-- 1RM -->
                             <td class="text-right font-black text-lg text-primary">
                                 {{ number_format($row->calculated_1rm, 1) }} <span class="text-xs font-normal text-base-content/60">kg</span>
                             </td>
 
-                            <!-- Beban x Reps Asli -->
+                            <!-- Beban x Reps -->
                             <td class="text-right font-medium">
-                                {{ number_format($row->weight, 1) }} kg <span class="text-xs text-base-content/60">× {{ $row->reps }} reps</span>
+                                {{ number_format($row->weight, 1) }} kg <span class="text-xs text-base-content/60">× {{ $row->reps }}</span>
                             </td>
 
                             <!-- Berat Badan saat Angkatan -->
@@ -134,17 +150,32 @@
                             <!-- Link YouTube -->
                             <td class="text-center">
                                 @if($row->youtube_url)
-                                    <a href="{{ $row->youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-error text-white gap-1">
-                                        Video
+                                    <a href="{{ $row->youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-error text-white">
+                                        ▶ Video
                                     </a>
                                 @else
                                     <span class="text-xs text-base-content/30">-</span>
                                 @endif
                             </td>
+
+                            <!-- Tombol Hapus (Hanya untuk pemilik angkatan) -->
+                            <td class="text-center">
+                                @if(Auth::id() === $row->user_id)
+                                    <form method="POST" action="{{ route('records.destroy', $row->record_id) }}" onsubmit="return confirm('Yakin ingin menghapus catatan angkatan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-ghost btn-xs text-error hover:bg-error/20" title="Hapus PR">
+                                            ✕
+                                        </button>
+                                    </form>
+                                @else
+                                    -
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center py-8 text-base-content/50">
+                            <td colspan="8" class="text-center py-10 text-base-content/50">
                                 Belum ada angkatan yang tercatat untuk gerakan ini. Jadilah yang pertama! 🏆
                             </td>
                         </tr>
@@ -153,7 +184,6 @@
             </table>
         </div>
 
-        <!-- Pagination -->
         @if($leaderboard->hasPages())
             <div class="p-4 border-t border-base-200">
                 {{ $leaderboard->links() }}
@@ -161,18 +191,18 @@
         @endif
     </div>
 
-    <!-- Modal Dialog Input PR (DaisyUI) -->
+    <!-- MODAL 1: Dialog Input PR Baru -->
     <dialog id="log_modal" class="modal">
         <div class="modal-box">
-            <h3 class="font-bold text-lg mb-4">Catat Personal Record (PR) Baru</h3>
+            <h3 class="font-bold text-lg mb-2">⚡ Catat Personal Record (PR) Baru</h3>
             <p class="text-xs text-base-content/60 mb-4">
-                Input angkatan terbaikmu. Estimasi 1RM akan dihitung otomatis dengan Epley Formula!
+                Estimasi 1RM akan dihitung otomatis di backend menggunakan Epley Formula.
             </p>
 
-            <form method="POST" action="/api/v1/records" id="prForm">
+            <form method="POST" action="{{ route('records.store') }}">
                 @csrf
                 <div class="form-control mb-3">
-                    <label class="label"><span class="label-text">Pilih Gerakan:</span></label>
+                    <label class="label py-1"><span class="label-text font-semibold">Pilih Gerakan:</span></label>
                     <select name="exercise_id" class="select select-bordered w-full" required>
                         @foreach($exercises as $ex)
                             <option value="{{ $ex->id }}" {{ $currentExercise->id === $ex->id ? 'selected' : '' }}>
@@ -184,28 +214,59 @@
 
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Beban (kg):</span></label>
+                        <label class="label py-1"><span class="label-text font-semibold">Beban (kg):</span></label>
                         <input type="number" step="0.5" name="weight" placeholder="misal: 100" class="input input-bordered w-full" required min="1" />
                     </div>
                     <div class="form-control">
-                        <label class="label"><span class="label-text">Repetisi:</span></label>
+                        <label class="label py-1"><span class="label-text font-semibold">Repetisi:</span></label>
                         <input type="number" name="reps" placeholder="misal: 5" class="input input-bordered w-full" required min="1" max="100" />
                     </div>
                 </div>
 
                 <div class="form-control mb-3">
-                    <label class="label"><span class="label-text">Berat Badan Saat Angkatan (kg):</span></label>
-                    <input type="number" step="0.1" name="bodyweight_at_lift" placeholder="misal: 75.5" class="input input-bordered w-full" />
+                    <label class="label py-1">
+                        <span class="label-text font-semibold">Berat Badan Saat Angkatan (kg):</span>
+                    </label>
+                    <input type="number" step="0.1" name="bodyweight_at_lift" 
+                           value="{{ Auth::user()->bodyweight ?? '' }}" 
+                           placeholder="Kosongkan jika sama dengan profil" 
+                           class="input input-bordered w-full" />
                 </div>
 
-                <div class="form-control mb-4">
-                    <label class="label"><span class="label-text">Link Video YouTube:</span></label>
+                <div class="form-control mb-5">
+                    <label class="label py-1"><span class="label-text font-semibold">Link YouTube Bukti (Opsional):</span></label>
                     <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." class="input input-bordered w-full" />
                 </div>
 
                 <div class="modal-action">
                     <button type="button" class="btn btn-ghost" onclick="log_modal.close()">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Angkatan</button>
+                    <button type="submit" class="btn btn-primary">Simpan Angkatan 🔥</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL 2: Dialog Tambah Gerakan Custom Baru -->
+    <dialog id="exercise_modal" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-2">➕ Tambah Gerakan Baru</h3>
+            <p class="text-xs text-base-content/60 mb-4">
+                Punya variasi latihan sendiri? Tambahkan di sini dan buat leaderboard barumu!
+            </p>
+
+            <form method="POST" action="{{ route('exercises.store') }}">
+                @csrf
+                <div class="form-control mb-4">
+                    <label class="label py-1"><span class="label-text font-semibold">Nama Gerakan:</span></label>
+                    <input type="text" name="name" placeholder="misal: Bulgarian Split Squat" class="input input-bordered w-full" required />
+                </div>
+
+                <div class="modal-action">
+                    <button type="button" class="btn btn-ghost" onclick="exercise_modal.close()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Buat Gerakan 🚀</button>
                 </div>
             </form>
         </div>

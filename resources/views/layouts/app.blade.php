@@ -3,32 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Forj - The Pursuit of Strength</title>
-    <!-- Tailwind CSS & DaisyUI CDN (Langsung jalan tanpa npm) -->
+    <title>{{ config('app.name', 'Forj') }} - Gym PR & Leaderboard</title>
+    <!-- DaisyUI & Tailwind CSS CDN (Langsung jalan tanpa install npm) -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-base-300 min-h-screen text-base-content flex flex-col">
+<body class="bg-base-300 min-h-screen text-base-content flex flex-col font-sans">
 
     <!-- Navbar -->
-    <div class="navbar bg-base-100 shadow-lg px-4 lg:px-8 border-b border-base-200">
+    <div class="navbar bg-base-100 shadow-lg px-4 lg:px-8 border-b border-base-200 sticky top-0 z-50">
         <div class="flex-1">
-            <a href="/" class="btn btn-ghost text-2xl font-black tracking-wider text-primary">
+            <a href="{{ route('home') }}" class="btn btn-ghost text-2xl font-black tracking-wider text-primary">
                 FORJ
             </a>
             <span class="text-xs uppercase tracking-widest text-base-content/50 hidden sm:inline">Strength Leaderboard</span>
         </div>
+
         <div class="flex-none gap-2">
-            <!-- Tombol Buka Modal Input PR -->
-            <button onclick="log_modal.showModal()" class="btn btn-primary btn-sm sm:btn-md gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-                Catat PR
-            </button>
+            @auth
+                <!-- Tombol Buka Modal Tambah Gerakan Custom -->
+                <button onclick="exercise_modal.showModal()" class="btn btn-outline btn-sm gap-1 hidden md:flex">
+                    + Gerakan Baru
+                </button>
+
+                <!-- Tombol Buka Modal Input PR -->
+                <button onclick="log_modal.showModal()" class="btn btn-primary btn-sm sm:btn-md gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                    Catat PR
+                </button>
+
+                <!-- Dropdown Profil & Logout -->
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar placeholder">
+                        <div class="bg-primary text-primary-content rounded-full w-10">
+                            <span class="font-bold text-sm">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>
+                        </div>
+                    </div>
+                    <ul tabindex="0" class="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52 border border-base-200">
+                        <li class="menu-title px-4 py-2 font-bold">{{ Auth::user()->name }}</li>
+                        <li class="px-4 py-1 text-xs text-base-content/60">BB: {{ Auth::user()->bodyweight ?? '-' }} kg</li>
+                        <div class="divider my-1"></div>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}" class="p-0">
+                                @csrf
+                                <button type="submit" class="w-full text-left py-2 px-4 text-error font-medium">Keluar (Logout)</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            @else
+                <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Masuk</a>
+                <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar</a>
+            @endauth
         </div>
     </div>
 
+    <!-- Alert Notifikasi Flash Message -->
+    <div class="container mx-auto px-4 max-w-6xl mt-4">
+        @if(session('success'))
+            <div class="alert alert-success shadow-md text-white mb-2">
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        @if(session('info'))
+            <div class="alert alert-info shadow-md text-white mb-2">
+                <span>{{ session('info') }}</span>
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert alert-error shadow-md text-white mb-2">
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
+    </div>
+
     <!-- Main Content -->
-    <main class="flex-grow container mx-auto px-4 py-6 max-w-6xl">
+    <main class="flex-grow container mx-auto px-4 py-4 max-w-6xl">
         @yield('content')
     </main>
 

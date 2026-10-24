@@ -1,37 +1,36 @@
 <?php
 
-namespace App\Http\Controllers\Web;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Exercise;
 use App\Models\PersonalRecord;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class LeaderboardWebController extends Controller
+class LeaderboardController extends Controller
 {
     public function index(Request $request, ?string $slug = null)
     {
-        // Ambil semua daftar latihan untuk navigasi tab
+        // 1. Ambil semua latihan untuk navigasi tab
         $exercises = Exercise::orderBy('is_custom', 'asc')->orderBy('name', 'asc')->get();
 
         if ($exercises->isEmpty()) {
-            return 'Silakan jalankan seeder terlebih dahulu (php artisan db:seed)';
+            return 'Silakan jalankan seeder terlebih dahulu via terminal: php artisan db:seed';
         }
 
-        // Jika tidak ada slug di URL, default ke latihan pertama
+        // 2. Tentukan latihan yang sedang dibuka (default ke latihan pertama jika slug kosong)
         $currentExercise = $slug 
             ? Exercise::where('slug', $slug)->firstOrFail() 
             : $exercises->first();
 
-        // Parameter Filter
-        $sortBy = $request->query('sort_by', 'absolute');
-        $gender = $request->query('gender');
+        // 3. Baca filter dari URL query string
+        $sortBy      = $request->query('sort_by', 'absolute'); // 'absolute' atau 'ratio'
+        $gender      = $request->query('gender');
         $weightClass = $request->query('weight_class');
 
         $orderColumn = ($sortBy === 'ratio') ? 'bw_ratio' : 'calculated_1rm';
 
-        // Query Leaderboard (1 User = 1 Best Lift)
+        // 4. Subquery: Ambil 1 angkatan terbaik per user menggunakan ROW_NUMBER()
         $subquery = PersonalRecord::query()
             ->select([
                 'personal_records.*',
@@ -47,15 +46,18 @@ class LeaderboardWebController extends Controller
             $subquery->whereNotNull('bodyweight_at_lift')->where('bodyweight_at_lift', '>', 0);
         }
 
+        // 5. Query utama menggabungkan data user
         $query = DB::query()
             ->fromSub($subquery, 'ranked')
             ->join('users', 'users.id', '=', 'ranked.user_id')
             ->where('rn', 1);
 
+        // Filter Gender jika dipilih
         if ($gender && in_array($gender, ['male', 'female'])) {
             $query->where('users.gender', $gender);
         }
 
+        // Filter Weight Class jika dipilih
         if ($weightClass) {
             match ($weightClass) {
                 'u59'     => $query->where('ranked.bodyweight_at_lift', '<=', 59),
@@ -79,6 +81,7 @@ class LeaderboardWebController extends Controller
                 'ranked.bw_ratio',
                 'ranked.youtube_url',
                 'ranked.achieved_at',
+                'users.id as user_id',
                 'users.name as user_name',
                 'users.gender',
                 'users.age',
@@ -86,6 +89,13 @@ class LeaderboardWebController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('leaderboard', compact('exercises', 'currentExercise', 'leaderboard', 'sortBy', 'gender', 'weightClass'));
+        return view('leaderboard', compact(
+            'exercises', 
+            'currentExercise', 
+            'leaderboard', 
+            'sortBy', 
+            'gender', 
+            'weightClass'
+        ));
     }
 }
