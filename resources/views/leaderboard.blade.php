@@ -109,7 +109,7 @@
                                 @elseif($rank == 2)
                                     <div class="badge bg-[#C0C0C0] text-black border-none font-bold gap-1">2</div>
                                 @elseif($rank == 3)
-                                    <div class="badge bg-[#CD7F32] text-white border-none font-bold gap-1">3</div>
+                                    <div class="badge bg-[#CD7F32] text-black border-none font-bold gap-1">3</div>
                                 @else
                                     <span class="text-base-content/60">{{ $rank }}</span>
                                 @endif
