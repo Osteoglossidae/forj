@@ -27,7 +27,7 @@
 
         <div class="flex-none gap-2">
             @auth
-                <button onclick="exercise_modal.showModal()" class="btn btn-outline btn-sm sm:btn-md gap-3">
+                <button onclick="exercise_modal.showModal()" class="btn btn-outline btn-sm sm:btn-md gap-3 hidden md:inline-flex">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
                     Gerakan Baru
                 </button>
