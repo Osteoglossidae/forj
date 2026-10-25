@@ -52,7 +52,7 @@
             </form>
 
             <div class="divider my-3">Sudah punya akun?</div>
-            <a href="{{ route('login') }}" class="btn btn-ghost btn-sm w-full">Masuk ke Akun Lama</a>
+            <a href="{{ route('login') }}" class="btn btn-ghost btn-sm w-full">Masuk ke Akun Anda</a>
         </div>
     </div>
 </div>
