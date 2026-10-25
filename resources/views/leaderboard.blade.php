@@ -93,6 +93,7 @@
                         <th class="text-right">Berat Badan</th>
                         <th class="text-right">Rasio BB</th>
                         <th class="text-center">Doksli</th>
+                        <th class="text-center w-16">Tanggal</th>
                         <th class="text-center w-16">Aksi</th>
                     </tr>
                 </thead>
@@ -154,6 +155,11 @@
                                     Tonton
                                 </a>
                             </td>
+
+                            <!-- Tanggal Angkatan -->
+                            <td class="text-left whitespace-nowrap">
+                                {{ \Carbon\Carbon::parse($row->achieved_at)->format('d M Y') }}
+                            </td>    
 
                             <!-- Tombol Hapus (Hanya untuk pemilik angkatan) -->
                             <td class="text-center">
