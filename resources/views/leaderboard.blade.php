@@ -32,7 +32,8 @@
     <!-- Filter & Sorting Card -->
     <div class="card bg-base-100 shadow-md mb-6 border border-base-200">
         <div class="card-body p-4">
-            <form method="GET" action="{{ route('leaderboard.show', ['slug' => $currentExercise->slug]) }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <form method="GET" action="{{ route('leaderboard.show', ['slug' => $currentExercise->slug]) }}" 
+                class="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
                 
                 <!-- Sort Ranking Mode -->
                 <div class="form-control">
@@ -40,16 +41,6 @@
                     <select name="sort_by" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
                         <option value="absolute" {{ $sortBy === 'absolute' ? 'selected' : '' }}>Absolute Strength (1RM)</option>
                         <option value="ratio" {{ $sortBy === 'ratio' ? 'selected' : '' }}>Bodyweight Ratio (x BB)</option>
-                    </select>
-                </div>
-
-                <!-- Filter Gender -->
-                <div class="form-control">
-                    <label class="label py-1"><span class="label-text font-semibold">Gender:</span></label>
-                    <select name="gender" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
-                        <option value="">Semua Gender</option>
-                        <option value="male" {{ $gender === 'male' ? 'selected' : '' }}>Pria</option>
-                        <option value="female" {{ $gender === 'female' ? 'selected' : '' }}>Wanita</option>
                     </select>
                 </div>
 
@@ -66,6 +57,16 @@
                         <option value="u80" {{ $weightClass === 'u80' ? 'selected' : '' }}>75.1 - 80 kg</option>
                         <option value="u85" {{ $weightClass === 'u85' ? 'selected' : '' }}>80.1 - 85 kg</option>
                         <option value="85plus" {{ $weightClass === '85plus' ? 'selected' : '' }}>85+ kg</option>
+                    </select>
+                </div>
+
+                <!-- Filter Gender -->
+                <div class="form-control">
+                    <label class="label py-1"><span class="label-text font-semibold">Gender:</span></label>
+                    <select name="gender" class="select select-bordered select-sm w-full" onchange="this.form.submit()">
+                        <option value="">Semua Gender</option>
+                        <option value="male" {{ $gender === 'male' ? 'selected' : '' }}>Pria</option>
+                        <option value="female" {{ $gender === 'female' ? 'selected' : '' }}>Wanita</option>
                     </select>
                 </div>
 
@@ -188,7 +189,7 @@
         </div>
 
         @if($leaderboard->hasPages())
-            <div class="p-4 border-t border-base-200">
+            <div class="p-4 border-t border-base-200 flex justify-center">
                 {{ $leaderboard->links() }}
             </div>
         @endif

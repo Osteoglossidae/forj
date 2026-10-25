@@ -87,7 +87,7 @@ class LeaderboardController extends Controller
                 'users.gender',
                 'users.age',
             ])
-            ->paginate(15)
+            ->paginate(10)
             ->withQueryString();
 
         return view('leaderboard', compact(
