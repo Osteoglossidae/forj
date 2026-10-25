@@ -130,12 +130,12 @@
                             </td>
 
                             <!-- 1RM -->
-                            <td class="text-right font-black text-lg text-primary">
+                            <td class="text-right font-black text-lg text-primary whitespace-nowrap">
                                 {{ number_format($row->calculated_1rm, 1) }} <span class="text-xs font-normal text-base-content/60">kg</span>
                             </td>
 
                             <!-- Beban x Reps -->
-                            <td class="text-right font-medium">
+                            <td class="text-right font-medium whitespace-nowrap">
                                 {{ number_format($row->weight, 1) }} kg <span class="text-xs text-base-content/60">× {{ $row->reps }}</span>
                             </td>
 
