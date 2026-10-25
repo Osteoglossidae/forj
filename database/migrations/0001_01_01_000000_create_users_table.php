@@ -18,7 +18,6 @@ return new class extends Migration
             // Kolom Profil Tambahan untuk Forj
             $table->string('avatar_path')->nullable();
             $table->decimal('bodyweight', 5, 2)->nullable()->comment('Berat badan saat ini dalam kg');
-            $table->decimal('height', 5, 2)->nullable()->comment('Tinggi badan dalam cm');
             $table->enum('gender', ['male', 'female'])->nullable();
             $table->unsignedTinyInteger('age')->nullable()->comment('Umur user');
             

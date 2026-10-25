@@ -111,7 +111,7 @@
                                 @elseif($rank == 3)
                                     <div class="badge bg-[#CD7F32] text-white border-none font-bold gap-1">3</div>
                                 @else
-                                    <span class="text-base-content/60">#{{ $rank }}</span>
+                                    <span class="text-base-content/60">{{ $rank }}</span>
                                 @endif
                             </td>
 
@@ -150,13 +150,9 @@
 
                             <!-- Link YouTube -->
                             <td class="text-center">
-                                @if($row->youtube_url)
-                                    <a href="{{ $row->youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-error text-white">
-                                        Tonton
-                                    </a>
-                                @else
-                                    <span class="text-xs text-base-content/30">-</span>
-                                @endif
+                                <a href="{{ $row->youtube_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-error text-white">
+                                    Tonton
+                                </a>
                             </td>
 
                             <!-- Tombol Hapus (Hanya untuk pemilik angkatan) -->
