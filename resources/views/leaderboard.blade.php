@@ -231,9 +231,17 @@
                         <span class="label-text font-semibold">Berat Badan Saat Angkatan (kg):</span>
                     </label>
                     <input type="number" step="0.1" name="bodyweight_at_lift" 
-                           value="{{ Auth::user()->bodyweight ?? '' }}" 
-                           placeholder="Kosongkan jika sama dengan profil" 
-                           class="input input-bordered w-full" />
+                        value="{{ Auth::user()->bodyweight ?? '' }}" 
+                        class="input input-bordered w-full" />
+                </div>
+
+                <div class="form-control mb-3">
+                    <label class="label py-1">
+                        <span class="label-text font-semibold">Tanggal Angkatan:</span>
+                    </label>
+                    <input type="text" id="achieved_at_picker" name="achieved_at" 
+                        class="input input-bordered w-full bg-base-200" 
+                        placeholder="Pilih tanggal angkatan diraih..." required />
                 </div>
 
                 <div class="form-control mb-5">
@@ -278,4 +286,51 @@
         </form>
     </dialog>
 
+<style>
+    /* 1. Memastikan kalender muncul di atas modal dialog */
+    .flatpickr-calendar {
+        z-index: 999999 !important;
+    }
+    /* 2. Warna tanggal yang DIPILIH (Selected Date) menjadi #7480FF */
+    .flatpickr-day.selected, 
+    .flatpickr-day.startRange, 
+    .flatpickr-day.endRange, 
+    .flatpickr-day.selected.prevMonthDay, 
+    .flatpickr-day.selected.nextMonthDay, 
+    .flatpickr-day.selected:focus, 
+    .flatpickr-day.selected:hover {
+        background: #7480FF !important;
+        border-color: #7480FF !important;
+        color: #ffffff !important;
+        font-weight: bold;
+    }
+    /* 3. Efek saat kursor diarahkan ke tanggal lain (Hover) */
+    .flatpickr-day:hover {
+        background: rgba(116, 128, 255, 0.2) !important;
+        border-color: rgba(116, 128, 255, 0.5) !important;
+    }
+    /* 4. Garis pembatas tanggal HARI INI */
+    .flatpickr-day.today {
+        border-color: #7480FF !important;
+    }
+    .flatpickr-day.today:hover {
+        background: #7480FF !important;
+        color: #ffffff !important;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        flatpickr("#achieved_at_picker", {
+            locale: "id",
+            defaultDate: "today",
+            maxDate: "today",
+            dateFormat: "Y-m-d",
+            altInput: true,
+            altFormat: "d F Y",
+            disableMobile: "true",
+            static: true // KUNCI: Menempelkan kalender tepat di bawah input di dalam modal
+        });
+    });
+</script>
 @endsection

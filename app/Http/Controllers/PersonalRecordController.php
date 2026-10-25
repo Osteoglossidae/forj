@@ -20,6 +20,7 @@ class PersonalRecordController extends Controller
             'weight'             => 'required|numeric|min:1|max:1000',
             'reps'               => 'required|integer|min:1|max:10',
             'bodyweight_at_lift' => 'required|numeric|min:20|max:300',
+            'achieved_at'        => 'required|date|before_or_equal:today',
             'youtube_url'        => 'required|url|max:255',
         ]);
 
@@ -32,7 +33,7 @@ class PersonalRecordController extends Controller
             'reps'               => $validated['reps'],
             'bodyweight_at_lift' => $bodyweight,
             'youtube_url'        => $validated['youtube_url'],
-            'achieved_at'        => now()->toDateString(),
+            'achieved_at'        => $validated['achieved_at'],
             // calculated_1rm terhitung otomatis dari model PersonalRecord
         ]);
 
