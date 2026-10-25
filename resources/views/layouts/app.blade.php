@@ -7,7 +7,7 @@
     <!-- DaisyUI & Tailwind CSS CDN (Langsung jalan tanpa install npm) -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}??v=2">
 </head>
 <body class="bg-base-300 min-h-screen text-base-content flex flex-col font-sans">
 
