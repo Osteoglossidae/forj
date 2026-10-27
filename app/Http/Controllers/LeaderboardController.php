@@ -11,26 +11,26 @@ class LeaderboardController extends Controller
 {
     public function index(Request $request, ?string $slug = null)
     {
-        // 1. Ambil semua latihan untuk navigasi tab
+        // Ambil semua latihan untuk navigasi tab
         $exercises = Exercise::orderBy('is_custom', 'asc')->orderBy('name', 'asc')->get();
 
         if ($exercises->isEmpty()) {
-            return 'Silakan jalankan seeder terlebih dahulu via terminal: php artisan db:seed';
+            return 'Data kosong';
         }
 
-        // 2. Tentukan latihan yang sedang dibuka (default ke latihan pertama jika slug kosong)
+        // Tentukan latihan yang sedang dibuka (default ke latihan pertama jika slug kosong)
         $currentExercise = $slug 
             ? Exercise::where('slug', $slug)->firstOrFail() 
             : $exercises->first();
 
-        // 3. Baca filter dari URL query string
-        $sortBy      = $request->query('sort_by', 'absolute'); // 'absolute' atau 'ratio'
+        // Baca filter dari URL query string
+        $sortBy      = $request->query('sort_by', 'absolute');
         $gender      = $request->query('gender');
         $weightClass = $request->query('weight_class');
 
         $orderColumn = ($sortBy === 'ratio') ? 'bw_ratio' : 'calculated_1rm';
 
-        // 4. Subquery: Ambil 1 angkatan terbaik per user menggunakan ROW_NUMBER()
+        // Subquery: Ambil 1 angkatan terbaik per user menggunakan ROW_NUMBER()
         $subquery = PersonalRecord::query()
             ->select([
                 'personal_records.*',
@@ -46,7 +46,7 @@ class LeaderboardController extends Controller
             $subquery->whereNotNull('bodyweight_at_lift')->where('bodyweight_at_lift', '>', 0);
         }
 
-        // 5. Query utama menggabungkan data user
+        // Query utama menggabungkan data user
         $query = DB::query()
             ->fromSub($subquery, 'ranked')
             ->join('users', 'users.id', '=', 'ranked.user_id')

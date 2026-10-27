@@ -43,6 +43,37 @@ class PersonalRecordController extends Controller
             ->with('success', 'PR Baru Berhasil Dicatat! 🔥');
     }
 
+    //Update/Edit PR yang dipunya
+    public function update(Request $request, int $id)
+    {
+        // Cuma pr owner yang bisa edit
+        $record = Auth::user()->personalRecords()->findOrFail($id);
+
+        // Validasi Input Form
+        $validated = $request->validate([
+            'exercise_id'        => 'required|exists:exercises,id',
+            'weight'             => 'required|numeric|min:1|max:1000',
+            'reps'               => 'required|integer|min:1|max:10',
+            'bodyweight_at_lift' => 'required|numeric|min:20|max:300',
+            'achieved_at'        => 'required|date|before_or_equal:today',
+            'youtube_url'        => 'required|url|max:255',
+        ]);
+
+        // Simpan perubahan
+        // calculated_1rm akan OTOMATIS dihitung ulang oleh model PersonalRecord!
+        $record->update([
+            'exercise_id'        => $validated['exercise_id'],
+            'weight'             => $validated['weight'],
+            'reps'               => $validated['reps'],
+            'bodyweight_at_lift' => $validated['bodyweight_at_lift'] ?? $record->bodyweight_at_lift,
+            'youtube_url'        => $validated['youtube_url'] ?? $record->youtube_url,
+            'achieved_at'        => $validated['achieved_at'],
+        ]);
+
+        return redirect()->route('leaderboard.show', ['slug' => $record->exercise->slug])
+            ->with('success', 'Catatan PR berhasil diperbarui!');
+    }
+
     // Hapus PR (hanya pemilik yang bisa menghapus)
     public function destroy(int $id)
     {
@@ -52,6 +83,6 @@ class PersonalRecordController extends Controller
         $record->delete();
 
         return redirect()->route('leaderboard.show', ['slug' => $exerciseSlug])
-            ->with('info', 'Catatan angkatan berhasil dihapus.');
+            ->with('info', 'Catatan PR berhasil dihapus.');
     }
 }

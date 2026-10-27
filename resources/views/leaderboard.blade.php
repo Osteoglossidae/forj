@@ -141,7 +141,7 @@
                             </td>
 
                             <!-- Berat Badan saat Angkatan -->
-                            <td class="text-right">
+                            <td class="text-center">
                                 {{ $row->bodyweight_at_lift ? number_format($row->bodyweight_at_lift, 1) . ' kg' : '-' }}
                             </td>
 
@@ -162,18 +162,32 @@
                                 {{ \Carbon\Carbon::parse($row->achieved_at)->format('d M Y') }}
                             </td>    
 
-                            <!-- Tombol Hapus (Hanya untuk pemilik angkatan) -->
-                            <td class="text-center">
+                            <!-- Tombol Edit & Hapus (Hanya untuk PR owner) -->
+                            <td class="text-center whitespace-nowrap">
                                 @if(Auth::id() === $row->user_id)
-                                    <form method="POST" action="{{ route('records.destroy', $row->record_id) }}" onsubmit="return confirm('Yakin ingin menghapus catatan angkatan ini?')">
+                                <div class="inline-flex items-center justify-center gap-1 flex-nowrap">
+                                    <button type="button" 
+                                            data-id="{{ $row->record_id }}"
+                                            data-weight="{{ $row->weight }}"
+                                            data-reps="{{ $row->reps }}"
+                                            data-bodyweight="{{ $row->bodyweight_at_lift }}"
+                                            data-youtube="{{ $row->youtube_url }}"
+                                            data-date="{{ $row->achieved_at }}"
+                                            onclick="openEditModal(this)"
+                                            class="btn btn-ghost btn-xs text-warning hover:bg-warning/20" 
+                                            title="Edit PR">
+                                        ✏️
+                                    </button>
+                                    <form method="POST" action="{{ route('records.destroy', $row->record_id) }}" onsubmit="return confirm('Yakin ingin menghapus catatan angkatan ini?');" class="inline-block m-0 p-0">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-ghost btn-xs text-error hover:bg-error/20" title="Hapus PR">
                                             ✕
                                         </button>
                                     </form>
+                                </div>    
                                 @else
-                                    -
+                                    <span class="text-base-content/30">-</span>
                                 @endif
                             </td>
                         </tr>
@@ -195,104 +209,16 @@
         @endif
     </div>
 
-    <!-- MODAL 1: Dialog Input PR Baru -->
-    <dialog id="log_modal" class="modal">
-        <div class="modal-box">
-            <h3 class="font-bold text-lg mb-2">⚡ Catat Personal Record (PR) Baru</h3>
-            <p class="text-xs text-base-content/60 mb-4">
-                Estimasi 1RM akan dihitung otomatis di backend menggunakan Epley Formula.
-            </p>
-
-            <form method="POST" action="{{ route('records.store') }}">
-                @csrf
-                <div class="form-control mb-3">
-                    <label class="label py-1"><span class="label-text font-semibold">Pilih Gerakan:</span></label>
-                    <select name="exercise_id" class="select select-bordered w-full" required>
-                        @foreach($exercises as $ex)
-                            <option value="{{ $ex->id }}" {{ $currentExercise->id === $ex->id ? 'selected' : '' }}>
-                                {{ $ex->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 mb-3">
-                    <div class="form-control">
-                        <label class="label py-1"><span class="label-text font-semibold">Beban (kg):</span></label>
-                        <input type="number" step="0.5" name="weight" placeholder="Contoh: 75" class="input input-bordered w-full" required min="1" />
-                    </div>
-                    <div class="form-control">
-                        <label class="label py-1"><span class="label-text font-semibold">Repetisi:</span></label>
-                        <input type="number" name="reps" placeholder="Contoh: 5" class="input input-bordered w-full" required min="1" max="10" />
-                    </div>
-                </div>
-
-                <div class="form-control mb-3">
-                    <label class="label py-1">
-                        <span class="label-text font-semibold">Berat Badan Saat Angkatan (kg):</span>
-                    </label>
-                    <input type="number" step="0.1" name="bodyweight_at_lift" 
-                        value="{{ Auth::user()->bodyweight ?? '' }}" 
-                        class="input input-bordered w-full" />
-                </div>
-
-                <div class="form-control mb-3">
-                    <label class="label py-1">
-                        <span class="label-text font-semibold">Tanggal Angkatan:</span>
-                    </label>
-                    <input type="text" id="achieved_at_picker" name="achieved_at" 
-                        class="input input-bordered w-full bg-base-200" 
-                        placeholder="Pilih tanggal angkatan diraih..." required />
-                </div>
-
-                <div class="form-control mb-5">
-                    <label class="label py-1"><span class="label-text font-semibold">Link YouTube Bukti:</span></label>
-                    <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." class="input input-bordered w-full" required />
-                </div>
-
-                <div class="modal-action">
-                    <button type="button" class="btn btn-ghost" onclick="log_modal.close()">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Angkatan</button>
-                </div>
-            </form>
-        </div>
-        <form method="dialog" class="modal-backdrop">
-            <button>close</button>
-        </form>
-    </dialog>
-
-    <!-- MODAL 2: Dialog Tambah Gerakan Custom Baru -->
-    <dialog id="exercise_modal" class="modal">
-        <div class="modal-box">
-            <h3 class="font-bold text-lg mb-2">➕ Tambah Gerakan Baru</h3>
-            <p class="text-xs text-base-content/60 mb-4">
-                Punya variasi latihan sendiri? Tambahkan di sini dan buat leaderboard barumu!
-            </p>
-
-            <form method="POST" action="{{ route('exercises.store') }}">
-                @csrf
-                <div class="form-control mb-4">
-                    <label class="label py-1"><span class="label-text font-semibold">Nama Gerakan:</span></label>
-                    <input type="text" name="name" placeholder="misal: Bulgarian Split Squat" class="input input-bordered w-full" required />
-                </div>
-
-                <div class="modal-action">
-                    <button type="button" class="btn btn-ghost" onclick="exercise_modal.close()">Batal</button>
-                    <button type="submit" class="btn btn-primary">Buat Gerakan</button>
-                </div>
-            </form>
-        </div>
-        <form method="dialog" class="modal-backdrop">
-            <button>close</button>
-        </form>
-    </dialog>
+    @include('modals.create-pr')
+    @include('modals.edit-pr')
+    @include('modals.create-exercise')
 
 <style>
-    /* 1. Memastikan kalender muncul di atas modal dialog */
+    /* Memastikan kalender muncul di atas modal dialog */
     .flatpickr-calendar {
         z-index: 999999 !important;
     }
-    /* 2. Warna tanggal yang DIPILIH (Selected Date) menjadi #7480FF */
+    /* Warna tanggal yang DIPILIH (Selected Date) menjadi #7480FF */
     .flatpickr-day.selected, 
     .flatpickr-day.startRange, 
     .flatpickr-day.endRange, 
@@ -305,12 +231,12 @@
         color: #ffffff !important;
         font-weight: bold;
     }
-    /* 3. Efek saat kursor diarahkan ke tanggal lain (Hover) */
+    /* Efek saat kursor diarahkan ke tanggal lain (Hover) */
     .flatpickr-day:hover {
         background: rgba(116, 128, 255, 0.2) !important;
         border-color: rgba(116, 128, 255, 0.5) !important;
     }
-    /* 4. Garis pembatas tanggal HARI INI */
+    /* Garis pembatas tanggal HARI INI */
     .flatpickr-day.today {
         border-color: #7480FF !important;
     }
@@ -320,18 +246,8 @@
     }
 </style>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        flatpickr("#achieved_at_picker", {
-            locale: "id",
-            defaultDate: "today",
-            maxDate: "today",
-            dateFormat: "Y-m-d",
-            altInput: true,
-            altFormat: "d F Y",
-            disableMobile: "true",
-            static: true // KUNCI: Menempelkan kalender tepat di bawah input di dalam modal
-        });
-    });
-</script>
+@push('scripts')
+    <script src="{{ asset('js/leaderboard.js') }}"></script>
+@endpush
+
 @endsection

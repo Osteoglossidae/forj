@@ -32,7 +32,7 @@ class PersonalRecord extends Model
         ];
     }
 
-    // Helper Statis untuk Menghitung 1RM (Epley Formula)
+    // Helper Statis 1RM
     public static function calculate1RM(float $weight, int $reps): float
     {
         if ($reps <= 1) {

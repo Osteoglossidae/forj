@@ -29,6 +29,6 @@ class ExerciseController extends Controller
         ]);
 
         return redirect()->route('leaderboard.show', ['slug' => $exercise->slug])
-            ->with('success', 'Gerakan baru "' . $exercise->name . '" berhasil ditambahkan! 🏆');
+            ->with('success', 'Gerakan baru "' . $exercise->name . '" berhasil ditambahkan!');
     }
 }

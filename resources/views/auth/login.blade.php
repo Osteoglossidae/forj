@@ -11,7 +11,7 @@
                 @csrf
                 <div class="form-control mb-3">
                     <label class="label py-1"><span class="label-text font-semibold">Email</span></label>
-                    <input type="email" name="email" value="{{ old('email') }}" required class="input input-bordered w-full" placeholder="email@kamu.com" />
+                    <input type="email" name="email" value="{{ old('email') }}" required class="input input-bordered w-full" placeholder="gyrozeppeli@gmail.com" />
                 </div>
 
                 <div class="form-control mb-4">

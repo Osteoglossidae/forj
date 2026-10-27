@@ -96,5 +96,7 @@
         </aside>
     </footer>
 
+    @stack('scripts')
+
 </body>
 </html>
