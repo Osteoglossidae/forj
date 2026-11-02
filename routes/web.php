@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PersonalRecordController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Publik, gaperlu auth
@@ -22,6 +23,9 @@ Route::middleware('guest')->group(function () {
 // Yang udah login dowang
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Dashboard User
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // CRUD PR
     Route::post('/records', [PersonalRecordController::class, 'store'])->name('records.store');
