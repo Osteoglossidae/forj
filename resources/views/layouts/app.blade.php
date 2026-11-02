@@ -37,25 +37,23 @@
                     Catat PR
                 </button>
 
-                <!-- Dropdown Profil & Logout -->
-                <div class="dropdown dropdown-end">
-                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar placeholder">
-                        <div class="bg-primary text-primary-content rounded-full w-10">
-                            <span class="font-bold text-sm">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>
-                        </div>
+                <!-- 3. Icon Avatar Profil (KLIK LANGSUNG MENUJU KE DASHBOARD) -->
+                <a href="{{ route('dashboard') }}" 
+                class="btn btn-ghost btn-circle avatar placeholder btn-sm sm:btn-md {{ request()->routeIs('dashboard') ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100' : '' }}" 
+                title="Buka Athlete Dashboard ({{ Auth::user()->name }})">
+                    <div class="bg-primary text-primary-content rounded-full w-8 sm:w-10">
+                        <span class="font-bold text-xs sm:text-sm">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>
                     </div>
-                    <ul tabindex="0" class="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52 border border-base-200">
-                        <li class="menu-title px-4 py-2 font-bold">{{ Auth::user()->name }}</li>
-                        <li class="px-4 py-1 text-xs text-base-content/60">BB: {{ Auth::user()->bodyweight ?? '-' }} kg</li>
-                        <div class="divider my-1"></div>
-                        <li>
-                            <form method="POST" action="{{ route('logout') }}" class="p-0">
-                                @csrf
-                                <button type="submit" class="w-full text-left py-2 px-4 text-error font-medium">Keluar (Logout)</button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
+                </a>
+                <!-- 4. Tombol Logout Minimalis -->
+                <form method="POST" action="{{ route('logout') }}" class="inline m-0 p-0">
+                    @csrf
+                    <button type="submit" class="btn btn-ghost btn-circle btn-sm sm:btn-md text-error hover:bg-error/20" title="Keluar (Logout)">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                    </button>
+                </form>
             @else
                 <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Masuk</a>
                 <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar</a>
