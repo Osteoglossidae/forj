@@ -46,8 +46,10 @@ class PersonalRecordController extends Controller
     //Update/Edit PR yang dipunya
     public function update(Request $request, int $id)
     {
-        // Cuma pr owner yang bisa edit
-        $record = Auth::user()->personalRecords()->findOrFail($id);
+        $user = Auth::user();
+        
+        //jika admin, bisa ambil pr siapa aja, jika user biasa, hanya bisa edit PR sendiri
+        $record = $user->isAdmin() ? PersonalRecord::findOrFail($id) : $user->personalRecords()->findOrFail($id);
 
         // Validasi Input Form
         $validated = $request->validate([
@@ -77,7 +79,8 @@ class PersonalRecordController extends Controller
     // Hapus PR (hanya pemilik yang bisa menghapus)
     public function destroy(int $id)
     {
-        $record = Auth::user()->personalRecords()->findOrFail($id);
+        $user = Auth::user();
+        $record = $user->isAdmin() ? PersonalRecord::findOrFail($id) : $user->personalRecords()->findOrFail($id);
         $exerciseSlug = $record->exercise->slug;
         
         $record->delete();

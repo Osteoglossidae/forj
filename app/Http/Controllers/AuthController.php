@@ -50,12 +50,25 @@ class AuthController extends Controller
             'bodyweight' => ['required', 'numeric', 'min:20', 'max:300'],
             'gender'     => ['required', 'in:male,female'],
             'age'        => ['required', 'integer', 'min:10', 'max:100'],
+            'avatar'     => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maksimal 2MB
+            [
+            'avatar.image' => 'File harus berupa gambar.',
+            'avatar.mimes' => 'Format foto harus berupa JPEG, PNG, JPG, atau WEBP.',
+            'avatar.max'   => 'Ukuran foto maksimal adalah 2MB.',
+            ]
         ]);
+
+        //simpan pp jika user nge upload
+        $avatarPath = null;
+        if ($request->hasFile('avatar')) {
+            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+        }
 
         $user = User::create([
             'name'       => $validated['name'],
             'email'      => $validated['email'],
             'password'   => Hash::make($validated['password']),
+            'avatar_path' => $avatarPath,
             'bodyweight' => $validated['bodyweight'],
             'gender'     => $validated['gender'],
             'age'        => $validated['age'],

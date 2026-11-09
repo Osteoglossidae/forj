@@ -2,16 +2,50 @@
 
 @section('content')
 
-    <!-- Header Profil -->
-    <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-            <h1 class="text-3xl font-black tracking-tight">
-                Dashboard
-            </h1>
+    <!-- Header Profil Lengkap dengan Avatar -->
+    <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-base-100 p-6 rounded-box shadow-md border border-base-200">
+        <div class="flex items-center gap-4">
+            
+            <!-- Foto Profil / Inisial -->
+            <div class="relative group">
+                <div class="avatar placeholder">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full ring-2 ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden bg-neutral text-neutral-content">
+                        @if($user->avatar_path)
+                            <img src="{{ asset('storage/' . $user->avatar_path) }}" alt="{{ $user->name }}" class="object-cover w-full h-full" />
+                        @else
+                            <span class="text-2xl sm:text-3xl font-black text-primary">{{ strtoupper(substr($user->name, 0, 2)) }}</span>
+                        @endif
+                    </div>
+                </div>
+                
+                <!-- Tombol Buka Modal Upload Foto -->
+                <button onclick="avatar_modal.showModal()" 
+                        class="btn btn-circle btn-primary btn-xs absolute bottom-0 right-0 shadow" 
+                        title="Ganti Foto Profil">
+                </button>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight">{{ $user->name }}</h1>
+                    @if($user->isAdmin())
+                        <span class="badge badge-warning font-bold text-xs">Admin</span>
+                    @endif
+                </div>
+                <p class="text-xs sm:text-sm text-base-content/60 mt-0.5">
+                    {{ $user->email }} • Bergabung sejak {{ $user->created_at->format('M Y') }}
+                </p>
+            </div>
         </div>
-        <a href="{{ route('home') }}" class="btn btn-outline btn-sm gap-1">
-            ← Kembali ke Leaderboard
-        </a>
+
+        <div class="flex gap-2">
+            <button onclick="avatar_modal.showModal()" class="btn btn-outline btn-sm gap-1">
+                Ganti Foto
+            </button>
+            <a href="{{ route('home') }}" class="btn btn-ghost btn-sm gap-1">
+                ← Leaderboard
+            </a>
+        </div>
     </div>
 
     <!-- Stats Widgets (DaisyUI) -->
@@ -97,7 +131,7 @@
             <div class="card-body p-5">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
                     <div>
-                        <h3 class="font-bold text-lg">📈 Strength Progression</h3>
+                        <h3 class="font-bold text-lg">Strength Progression</h3>
                         <p class="text-xs text-base-content/50">Grafik kenaikan 1RM dari waktu ke waktu</p>
                     </div>
 
@@ -133,7 +167,7 @@
         <div class="card bg-base-100 shadow-xl border border-base-200">
             <div class="card-body p-5">
                 <div class="mb-4">
-                    <h3 class="font-bold text-lg">Bodyweight Trend</h3>
+                    <h3 class="font-bold text-lg">Bodyweight Log</h3>
                     <p class="text-xs text-base-content/50">Grafik fluktuasi berat badan saat sesi latihan</p>
                 </div>
 
@@ -152,6 +186,8 @@
         </div>
 
     </div>
+
+@include('modals.upload-pp')
 
 @endsection
 
