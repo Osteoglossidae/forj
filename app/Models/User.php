@@ -13,6 +13,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
         'avatar_path',
         'bodyweight',
         'height',
@@ -34,6 +35,12 @@ class User extends Authenticatable
             'height' => 'decimal:2',
             'age' => 'integer',
         ];
+    }
+
+    //Helper mengecek apakah user adalah atmint
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 
     // Relasi: User punya banyak catatan PR

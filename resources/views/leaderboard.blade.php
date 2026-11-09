@@ -19,7 +19,7 @@
         <div class="tabs tabs-boxed bg-base-100 p-2 overflow-x-auto whitespace-nowrap flex-nowrap border border-base-200">
             @foreach($exercises as $ex)
                 <a href="{{ route('leaderboard.show', ['slug' => $ex->slug]) }}" 
-                   class="tab {{ $currentExercise->id === $ex->id ? 'tab-active font-bold text-primary-content' : '' }}">
+                    class="tab {{ $currentExercise->id === $ex->id ? 'tab-active font-bold text-primary-content' : '' }}">
                     {{ $ex->name }}
                     @if($ex->is_custom)
                         <span class="badge badge-xs ml-1 badge-outline">custom</span>
@@ -117,16 +117,31 @@
                                 @endif
                             </td>
 
-                            <!-- Info Lifter -->
+                            <!-- Info Lifter dengan Avatar -->
                             <td>
-                                <div class="font-bold text-base flex items-center gap-2">
-                                    {{ $row->user_name }}
-                                    @if(Auth::id() === $row->user_id)
-                                        <span class="badge badge-xs badge-primary">Kamu</span>
-                                    @endif
-                                </div>
-                                <div class="text-xs text-base-content/50 capitalize">
-                                    {{ $row->gender ?? 'Lifter' }} • {{ $row->age ? $row->age . ' thn' : '-' }}
+                                <div class="flex items-center gap-3">
+                                    <div class="avatar placeholder">
+                                        <div class="w-8 h-8 rounded-full overflow-hidden bg-neutral text-neutral-content ring-1 ring-base-300">
+                                            @if($row->avatar_path)
+                                                <img src="{{ asset('storage/' . $row->avatar_path) }}" alt="{{ $row->user_name }}" class="object-cover w-full h-full" />
+                                            @else
+                                                <span class="text-xs font-bold text-primary">{{ strtoupper(substr($row->user_name, 0, 2)) }}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-base flex items-center gap-2">
+                                            {{ $row->user_name }}
+                                            @auth
+                                                @if(Auth::id() === $row->user_id)
+                                                    <span class="badge badge-xs badge-primary">Kamu</span>
+                                                @endif
+                                            @endauth
+                                        </div>
+                                        <div class="text-xs text-base-content/50 capitalize">
+                                            {{ $row->gender ?? 'Lifter' }} • {{ $row->age ? $row->age . ' thn' : '-' }}
+                                        </div>
+                                    </div>
                                 </div>
                             </td>
 
@@ -162,33 +177,35 @@
                                 {{ \Carbon\Carbon::parse($row->achieved_at)->format('d M Y') }}
                             </td>    
 
-                            <!-- Tombol Edit & Hapus (Hanya untuk PR owner) -->
+                            <!-- Tombol Edit & Hapus-->
                             <td class="text-center whitespace-nowrap">
-                                @if(Auth::id() === $row->user_id)
-                                <div class="inline-flex items-center justify-center gap-1 flex-nowrap">
-                                    <button type="button" 
-                                            data-id="{{ $row->record_id }}"
-                                            data-weight="{{ $row->weight }}"
-                                            data-reps="{{ $row->reps }}"
-                                            data-bodyweight="{{ $row->bodyweight_at_lift }}"
-                                            data-youtube="{{ $row->youtube_url }}"
-                                            data-date="{{ $row->achieved_at }}"
-                                            onclick="openEditModal(this)"
-                                            class="btn btn-ghost btn-xs text-warning hover:bg-warning/20" 
-                                            title="Edit PR">
-                                        ✏️
-                                    </button>
-                                    <form method="POST" action="{{ route('records.destroy', $row->record_id) }}" onsubmit="return confirm('Yakin ingin menghapus catatan angkatan ini?');" class="inline-block m-0 p-0">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-ghost btn-xs text-error hover:bg-error/20" title="Hapus PR">
-                                            ✕
+                                @auth
+                                    @if(Auth::id() === $row->user_id || Auth::user()->isAdmin())
+                                    <div class="inline-flex items-center justify-center gap-1 flex-nowrap">
+                                        <button type="button" 
+                                                data-id="{{ $row->record_id }}"
+                                                data-weight="{{ $row->weight }}"
+                                                data-reps="{{ $row->reps }}"
+                                                data-bodyweight="{{ $row->bodyweight_at_lift }}"
+                                                data-youtube="{{ $row->youtube_url }}"
+                                                data-date="{{ $row->achieved_at }}"
+                                                onclick="openEditModal(this)"
+                                                class="btn btn-ghost btn-xs text-warning hover:bg-warning/20" 
+                                                title="Edit PR">
+                                            ✏️
                                         </button>
-                                    </form>
-                                </div>    
-                                @else
-                                    <span class="text-base-content/30">-</span>
-                                @endif
+                                        <form method="POST" action="{{ route('records.destroy', $row->record_id) }}" onsubmit="return confirm('Yakin ingin menghapus catatan angkatan ini?');" class="inline-block m-0 p-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-ghost btn-xs text-error hover:bg-error/20" title="Hapus PR">
+                                                ✕
+                                            </button>
+                                        </form>
+                                    </div>    
+                                    @else
+                                        <span class="text-base-content/30">-</span>
+                                    @endif
+                                @endauth    
                             </td>
                         </tr>
                     @empty

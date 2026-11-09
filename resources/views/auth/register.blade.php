@@ -7,7 +7,7 @@
             <h2 class="card-title text-4xl font-black text-center justify-center mb-1">Daftar</h2>
             <p class="text-xs text-base-content/60 text-center mb-4">Mulai perjalanan angkat bebanmu bersama teman-teman</p>
 
-            <form method="POST" action="{{ route('register') }}">
+            <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
                 @csrf
                 <div class="form-control mb-3">
                     <label class="label py-1"><span class="label-text font-semibold">Nama</span></label>
@@ -47,7 +47,14 @@
                         <input type="number" name="age" value="{{ old('age') }}" class="input input-bordered w-full" placeholder="24" />
                     </div>
                 </div>
-
+                    <div class="form-control mb-5">
+                        <label class="label py-1">
+                            <span class="label-text font-semibold">Foto Profil (Opsional)</span>
+                            <span class="label-text-alt text-xs text-base-content/50">Maks. 2MB</span>
+                        </label>
+                        <input type="file" name="avatar" accept="image/jpeg,image/png,image/jpg,image/webp" 
+                            class="file-input file-input-bordered file-input-sm w-full" />
+                    </div>
                 <button type="submit" class="btn btn-primary w-full">Buat Akun & Masuk</button>
             </form>
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PersonalRecordController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Publik, gaperlu auth
@@ -26,6 +27,10 @@ Route::middleware('auth')->group(function () {
 
     // Dashboard User
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    //upload dan hapus pp
+    Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
+    Route::delete('/profile/avatar', [ProfileController::class, 'deleteAvatar'])->name('profile.avatar.delete');
 
     // CRUD PR
     Route::post('/records', [PersonalRecordController::class, 'store'])->name('records.store');

@@ -84,6 +84,7 @@ class LeaderboardController extends Controller
                 'ranked.achieved_at',
                 'users.id as user_id',
                 'users.name as user_name',
+                'users.avatar_path',
                 'users.gender',
                 'users.age',
             ])
