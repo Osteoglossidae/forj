@@ -37,6 +37,9 @@
                     Catat PR
                 </button>
 
+                <a href="{{ route('progress.index') }}" class="btn btn-ghost btn-sm gap-1 hidden sm:inline-flex {{ request()->routeIs('progress.*') ? 'btn-active text-primary' : '' }}">
+                    Galeri Progres
+                </a>
                 <!-- 3. Icon Avatar Profil (KLIK LANGSUNG MENUJU KE DASHBOARD) -->
                 <a href="{{ route('dashboard') }}" 
                 class="btn btn-ghost btn-circle avatar placeholder btn-sm sm:btn-md {{ request()->routeIs('dashboard') ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100' : '' }}" 
@@ -51,6 +54,7 @@
                         @endif
                     </div>
                 </a>
+                
                 <!-- 4. Tombol Logout Minimalis -->
                 <form method="POST" action="{{ route('logout') }}" class="inline m-0 p-0">
                     @csrf

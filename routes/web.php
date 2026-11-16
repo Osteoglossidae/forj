@@ -6,6 +6,7 @@ use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PersonalRecordController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProgressGalleryController;
 use Illuminate\Support\Facades\Route;
 
 // Publik, gaperlu auth
@@ -39,4 +40,9 @@ Route::middleware('auth')->group(function () {
 
     // Tambah Gerakan Custom Baru
     Route::post('/exercises', [ExerciseController::class, 'store'])->name('exercises.store');
+
+    // Progress Gallery (Private)
+    Route::get('/progress-gallery', [ProgressGalleryController::class, 'index'])->name('progress.index');
+    Route::post('/progress-gallery', [ProgressGalleryController::class, 'store'])->name('progress.store');
+    Route::delete('/progress-gallery/{id}', [ProgressGalleryController::class, 'destroy'])->name('progress.destroy');
 });

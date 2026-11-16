@@ -43,15 +43,21 @@ class DashboardController extends Controller
 
         // 3. Data untuk Grafik Perubahan Berat Badan (Bodyweight Trend)
         // Ambil riwayat bodyweight_at_lift yang terisi, urutkan berdasarkan tanggal lama ke baru
-        $bodyweightLogs = $user->personalRecords()
+        $prWeights = $user->personalRecords()
             ->whereNotNull('bodyweight_at_lift')
             ->where('bodyweight_at_lift', '>', 0)
-            ->orderBy('achieved_at', 'asc')
-            ->select(['achieved_at', 'bodyweight_at_lift'])
+            ->select(['achieved_at as date', 'bodyweight_at_lift as bw'])
             ->get();
-
-        $bwChartDates = $bodyweightLogs->pluck('achieved_at')->map(fn($d) => date('d M Y', strtotime($d)));
-        $bwChartValues = $bodyweightLogs->pluck('bodyweight_at_lift');
+        $galleryWeights = $user->progressGalleries()
+            ->select(['logged_at as date', 'bodyweight as bw'])
+            ->get();
+        // Gabungkan kedua sumber, hapus duplikat tanggal, dan urutkan dari tanggal terlama ke terbaru
+        $allWeightLogs = $prWeights->concat($galleryWeights)
+            ->unique('date')
+            ->sortBy('date')
+            ->values();
+        $bwChartDates = $allWeightLogs->map(fn($item) => date('d M Y', strtotime($item->date)));
+        $bwChartValues = $allWeightLogs->pluck('bw');
 
         // 4. Data untuk Grafik Progres Kekuatan Angkatan (Strength Progress)
         // Ambil daftar gerakan yang pernah dicatat oleh user ini untuk opsi dropdown filter grafik
