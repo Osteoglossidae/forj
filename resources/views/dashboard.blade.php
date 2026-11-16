@@ -42,6 +42,9 @@
             <button onclick="avatar_modal.showModal()" class="btn btn-outline btn-sm gap-1">
                 Ganti Foto
             </button>
+            <a href="{{ route('progress.index') }}" class="btn btn-primary btn-sm gap-1">
+                Galeri Progres
+            </a>
             <a href="{{ route('home') }}" class="btn btn-ghost btn-sm gap-1">
                 ← Leaderboard
             </a>
@@ -88,7 +91,7 @@
     <div class="card bg-base-100 shadow-xl border border-base-200 mb-8">
         <div class="card-body p-5">
             <h2 class="card-title text-xl font-bold mb-4 flex items-center gap-2">
-                🏆 Top 3 Best Lifts
+                Top 3 Best Lifts
                 <span class="text-xs font-normal text-base-content/50">(Berdasarkan Estimasi 1RM Tertinggi per Gerakan)</span>
             </h2>
 
@@ -109,7 +112,7 @@
                                 </div>
                                 <h3 class="font-extrabold text-base text-base-content">{{ $lift->exercise_name }}</h3>
                                 <div class="text-xs text-base-content/60 mt-1">
-                                    Angkatan asli: <strong>{{ number_format($lift->weight, 1) }} kg</strong> × {{ $lift->reps }} reps
+                                    <strong>{{ number_format($lift->weight, 1) }} kg</strong> × {{ $lift->reps }} reps
                                 </div>
                             </div>
                             <div class="mt-4 pt-3 border-t border-base-300 flex justify-between items-baseline">
