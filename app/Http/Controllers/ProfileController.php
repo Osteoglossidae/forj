@@ -8,53 +8,46 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
-    /**
-     * Memproses upload & update foto profil
-     */
-    public function updateAvatar(Request $request)
+
+    public function update(Request $request)
     {
-        $request->validate([
-            'avatar' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maksimal 2MB
+        $user = Auth::user();
+        $validated = $request->validate([
+            'name'          => ['required', 'string', 'max:255'],
+            'gender'        => ['nullable', 'in:male,female'],
+            'age'           => ['nullable', 'integer', 'min:10', 'max:100'],
+            'bodyweight'    => ['nullable', 'numeric', 'min:20', 'max:300'],
+            'avatar'        => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maks. 2MB
+            'remove_avatar' => ['nullable', 'boolean'],
         ], [
-            'avatar.required' => 'Silakan pilih file foto terlebih dahulu.',
-            'avatar.image'    => 'File yang dipilih harus berupa gambar.',
-            'avatar.mimes'    => 'Format gambar harus berupa JPEG, PNG, JPG, atau WEBP.',
-            'avatar.max'      => 'Ukuran foto maksimal adalah 2MB.',
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'avatar.image'  => 'File harus berupa gambar.',
+            'avatar.max'    => 'Ukuran foto maksimal adalah 2MB.',
         ]);
-
-        $user = Auth::user();
-
-        // 1. Hapus foto lama dari storage jika sebelumnya sudah pernah upload
-        if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
-            Storage::disk('public')->delete($user->avatar_path);
+        $updateData = [
+            'name'       => $validated['name'],
+            'gender'     => $validated['gender'] ?? null,
+            'age'        => $validated['age'] ?? null,
+            'bodyweight' => $validated['bodyweight'] ?? null,
+        ];
+        // 1. Jika user mencentang hapus foto
+        if ($request->boolean('remove_avatar')) {
+            if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
+                Storage::disk('public')->delete($user->avatar_path);
+            }
+            $updateData['avatar_path'] = null;
         }
-
-        // 2. Simpan foto baru ke folder storage/app/public/avatars
-        $path = $request->file('avatar')->store('avatars', 'public');
-
-        // 3. Update path di database
-        $user->update([
-            'avatar_path' => $path,
-        ]);
-
-        return redirect()->back()->with('success', 'Foto profil berhasil diperbarui!');
-    }
-
-    /**
-     * Menghapus foto profil (kembali ke avatar inisial)
-     */
-    public function deleteAvatar()
-    {
-        $user = Auth::user();
-
-        if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
-            Storage::disk('public')->delete($user->avatar_path);
+        // 2. Jika user mengunggah foto baru
+        if ($request->hasFile('avatar')) {
+            // Hapus foto lama jika ada
+            if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
+                Storage::disk('public')->delete($user->avatar_path);
+            }
+            // Simpan foto baru ke folder storage/app/public/avatars
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $updateData['avatar_path'] = $path;
         }
-
-        $user->update([
-            'avatar_path' => null,
-        ]);
-
-        return redirect()->back()->with('info', 'Foto profil berhasil dihapus.');
+        $user->update($updateData);
+        return redirect()->back()->with('success', 'Profil dan foto berhasil diperbarui!');
     }
 }

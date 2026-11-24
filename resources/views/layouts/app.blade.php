@@ -40,6 +40,59 @@
                 <a href="{{ route('progress.index') }}" class="btn btn-ghost btn-sm gap-1 hidden sm:inline-flex {{ request()->routeIs('progress.*') ? 'btn-active text-primary' : '' }}">
                     Galeri Progres
                 </a>
+
+                @if(Auth::user()->isAdmin())
+                @php
+                    $unreadCount = Auth::user()->unreadNotifications->count();
+                    $recentNotifications = Auth::user()->notifications()->take(5)->get();
+                @endphp
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle btn-sm sm:btn-md relative" title="Notifikasi Admin">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                        <!-- Badge Angka Merah jika ada notifikasi baru -->
+                        @if($unreadCount > 0)
+                            <span class="badge badge-error badge-xs absolute top-1 right-1 text-white font-bold p-1 min-w-[18px] min-h-[18px]">
+                                {{ $unreadCount }}
+                            </span>
+                        @endif
+                    </div>
+                    <!-- Isi Dropdown Notifikasi -->
+                    <div tabindex="0" class="mt-3 z-[1] card card-compact dropdown-content w-80 bg-base-100 shadow-2xl border border-base-200">
+                        <div class="card-body p-3">
+                            <div class="flex justify-between items-center border-b border-base-200 pb-2 mb-2">
+                                <span class="font-bold text-sm">Notifikasi Admin ({{ $unreadCount }} Baru)</span>
+                                @if($unreadCount > 0)
+                                    <form method="POST" action="{{ route('notifications.markAsRead') }}">
+                                        @csrf
+                                        <button type="submit" class="text-xs text-primary hover:underline">
+                                            Tandai Dibaca
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+                            <div class="divide-y divide-base-200 max-h-64 overflow-y-auto">
+                                @forelse($recentNotifications as $notif)
+                                    <div class="py-2.5 px-1 {{ $notif->read_at ? 'opacity-60' : 'bg-base-200/40 rounded' }}">
+                                        <p class="text-xs font-semibold text-base-content">
+                                            {{ $notif->data['pesan'] ?? 'Notifikasi baru' }}
+                                        </p>
+                                        <span class="text-[10px] text-base-content/50">
+                                            {{ $notif->created_at->diffForHumans() }}
+                                        </span>
+                                    </div>
+                                @empty
+                                    <p class="text-xs text-center py-4 text-base-content/40">
+                                        Belum ada notifikasi baru.
+                                    </p>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
                 <!-- 3. Icon Avatar Profil (KLIK LANGSUNG MENUJU KE DASHBOARD) -->
                 <a href="{{ route('dashboard') }}" 
                 class="btn btn-ghost btn-circle avatar placeholder btn-sm sm:btn-md {{ request()->routeIs('dashboard') ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100' : '' }}" 
