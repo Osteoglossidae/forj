@@ -1,6 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
+    @auth
+        @if(!Auth::user()->gender)
+            <div class="alert alert-warning shadow-md mb-6 flex justify-between items-center text-black">
+                <div class="flex items-center gap-2">
+                    <span>⚠️ Profilmu belum lengkap! Tentukan gender kamu agar angkatanmu terbaca di Leaderboard.</span>
+                </div>
+                <button onclick="edit_profile_modal.showModal()" class="btn btn-sm btn-neutral">
+                    Lengkapi Sekarang
+                </button>
+            </div>
+        @endif
+    @endauth
 
     <!-- Header & Tabs Gerakan -->
     <div class="mb-6">

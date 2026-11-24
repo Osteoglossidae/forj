@@ -10,9 +10,12 @@ use App\Models\ProgressGallery;
 
 class User extends Authenticatable
 {
+    use HasFactory, Notifiable;
+    
     protected $fillable = [
         'name',
         'email',
+        'google_id',
         'password',
         'role',
         'avatar_path',

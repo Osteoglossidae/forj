@@ -15,15 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        $this->call([
-            ExerciseSeeder::class,
-        ]);
+       // Akun admin yang akan menerima notif pengguna baru
+       User::updateOrCreate(
+        ['email' => 'atmint@ssoforj.test'],
+        [
+            'name' => 'Atmint',
+            'password' => 'admin123',
+            'role' => 'admin',
+        ]
+       );
     }
 }

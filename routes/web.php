@@ -7,6 +7,7 @@ use App\Http\Controllers\PersonalRecordController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgressGalleryController;
+use App\Http\Controllers\GoogleController;
 use Illuminate\Support\Facades\Route;
 
 // Publik, gaperlu auth
@@ -20,6 +21,9 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
+
+    Route::get('/auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
+    Route::get('/auth/google/callback', [GoogleController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 });
 
 // Yang udah login dowang
@@ -28,6 +32,8 @@ Route::middleware('auth')->group(function () {
 
     // Dashboard User
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // Update Profil User
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     //upload dan hapus pp
     Route::post('/profile/avatar', [ProfileController::class, 'updateAvatar'])->name('profile.avatar.update');
@@ -45,4 +51,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/progress-gallery', [ProgressGalleryController::class, 'index'])->name('progress.index');
     Route::post('/progress-gallery', [ProgressGalleryController::class, 'store'])->name('progress.store');
     Route::delete('/progress-gallery/{id}', [ProgressGalleryController::class, 'destroy'])->name('progress.destroy');
+
+    Route::post('/notifications/mark-as-read', function () {
+        Auth::user()->unreadNotifications->markAsRead();
+        return back()->with('success', 'Semua notifikasi telah ditandai sudah dibaca.');
+    })->name('notifications.markAsRead');
 });

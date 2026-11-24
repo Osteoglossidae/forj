@@ -1,6 +1,16 @@
 @extends('layouts.app')
 
 @section('content')
+    @if(!Auth::user()->gender)
+        <div class="alert alert-warning shadow-md mb-6 flex justify-between items-center text-black">
+            <div class="flex items-center gap-2">
+                <span>⚠️ Profilmu belum lengkap! Tentukan gender kamu agar angkatanmu terbaca di Leaderboard.</span>
+            </div>
+            <button onclick="edit_profile_modal.showModal()" class="btn btn-sm btn-neutral">
+                Lengkapi Sekarang
+            </button>
+        </div>
+    @endif
 
     <!-- Header Profil Lengkap dengan Avatar -->
     <div class="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-base-100 p-6 rounded-box shadow-md border border-base-200">
@@ -18,7 +28,7 @@
                     </div>
                 </div>
                 
-                <!-- Tombol Buka Modal Upload Foto -->
+                
                 <button onclick="avatar_modal.showModal()" 
                         class="btn btn-circle btn-primary btn-xs absolute bottom-0 right-0 shadow" 
                         title="Ganti Foto Profil">
@@ -39,8 +49,8 @@
         </div>
 
         <div class="flex gap-2">
-            <button onclick="avatar_modal.showModal()" class="btn btn-outline btn-sm gap-1">
-                Ganti Foto
+            <button onclick="edit_profile_modal.showModal()" class="btn btn-primary btn-sm gap-1">
+                Edit Profil
             </button>
             <a href="{{ route('progress.index') }}" class="btn btn-primary btn-sm gap-1">
                 Galeri Progres
@@ -191,6 +201,7 @@
     </div>
 
 @include('modals.upload-pp')
+@include('modals.edit-profile')
 
 @endsection
 

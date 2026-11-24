@@ -1,7 +1,7 @@
 <!-- Modal Upload Foto Profil -->
 <dialog id="avatar_modal" class="modal">
     <div class="modal-box">
-        <h3 class="font-bold text-lg mb-2">Ganti Foto Profil</h3>
+        <h3 class="font-bold text-lg mb-2">Edit Foto Profil</h3>
         <p class="text-xs text-base-content/60 mb-4">
             Upload foto terbaikmu. Format JPEG, PNG, atau WEBP (maks. 2MB).
         </p>

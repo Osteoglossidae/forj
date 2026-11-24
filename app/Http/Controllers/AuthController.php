@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use App\Jobs\SendWelcomeEmail;
 
 class AuthController extends Controller
 {
@@ -47,9 +48,9 @@ class AuthController extends Controller
             'name'       => ['required', 'string', 'max:255'],
             'email'      => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password'   => ['required', 'confirmed', Password::defaults()],
-            'bodyweight' => ['required', 'numeric', 'min:20', 'max:300'],
-            'gender'     => ['required', 'in:male,female'],
-            'age'        => ['required', 'integer', 'min:10', 'max:100'],
+            'bodyweight' => ['nullable', 'numeric', 'min:20', 'max:300'],
+            'gender'     => ['nullable', 'in:male,female'],
+            'age'        => ['nullable', 'integer', 'min:10', 'max:100'],
             'avatar'     => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maksimal 2MB
             [
             'avatar.image' => 'File harus berupa gambar.',
