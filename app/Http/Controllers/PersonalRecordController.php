@@ -33,14 +33,19 @@ class PersonalRecordController extends Controller
             'reps'               => $validated['reps'],
             'bodyweight_at_lift' => $bodyweight,
             'youtube_url'        => $validated['youtube_url'],
+            'status'             => $user->isAdmin() ? 'approved' : 'pending',
             'achieved_at'        => $validated['achieved_at'],
             // calculated_1rm terhitung otomatis dari model PersonalRecord
         ]);
 
         $exercise = Exercise::find($validated['exercise_id']);
 
+        $message = $user->isAdmin()
+            ? 'PR Berhasil dicatat!'
+            : 'PR Berhasil diajukan! Menunggu verifikasi Admin';
+
         return redirect()->route('leaderboard.show', ['slug' => $exercise->slug])
-            ->with('success', 'PR Baru Berhasil Dicatat! 🔥');
+            ->with('success', $message);
     }
 
     //Update/Edit PR yang dipunya

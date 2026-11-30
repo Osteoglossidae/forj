@@ -40,7 +40,8 @@ class LeaderboardController extends Controller
                     ORDER BY {$orderColumn} DESC, achieved_at ASC
                 ) as rn")
             ])
-            ->where('personal_records.exercise_id', $currentExercise->id);
+            ->where('personal_records.exercise_id', $currentExercise->id)
+            ->where('personal_records.status', 'approved');
 
         if ($sortBy === 'ratio') {
             $subquery->whereNotNull('bodyweight_at_lift')->where('bodyweight_at_lift', '>', 0);
