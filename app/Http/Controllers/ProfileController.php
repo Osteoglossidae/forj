@@ -44,7 +44,9 @@ class ProfileController extends Controller
                 Storage::disk('public')->delete($user->avatar_path);
             }
             // Simpan foto baru ke folder storage/app/public/avatars
-            $path = $request->file('avatar')->store('avatars', 'public');
+            // bawah ini adlaah publik
+            // $path = $request->file('avatar')->store('avatars', 'public');
+            $path = $request->file('avatar')->store('avatars'); 
             $updateData['avatar_path'] = $path;
         }
         $user->update($updateData);

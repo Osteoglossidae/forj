@@ -44,7 +44,9 @@ class ProgressGalleryController extends Controller
         $user = Auth::user();
 
         // 1. Simpan foto ke folder storage/app/public/progress
-        $path = $request->file('image')->store('progress', 'public');
+        // bawah in untuk lokal publik
+        // $path = $request->file('image')->store('progress', 'public');
+        $path = $request->file('avatar')->store('avatars'); 
 
         // 2. Simpan record galeri
         $user->progressGalleries()->create([
