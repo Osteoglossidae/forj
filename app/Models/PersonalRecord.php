@@ -18,8 +18,14 @@ class PersonalRecord extends Model
         'bodyweight_at_lift',
         'calculated_1rm',
         'youtube_url',
+        'status',
         'achieved_at',
     ];
+
+    public function scopeApproved($query)
+    {
+        return $query->where('status', 'approved');
+    }
 
     protected function casts(): array
     {
@@ -35,12 +41,20 @@ class PersonalRecord extends Model
     // Helper Statis 1RM
     public static function calculate1RM(float $weight, int $reps): float
     {
+        if ($weight <= 0) {
+            return 0.0;
+        }
+
         if ($reps <= 1) {
             return round($weight, 2);
         }
 
-        // Rumus Epley
-        return round($weight * (1 + ($reps / 30)), 2);
+        if ($reps > 10) {
+            $reps = 10;
+        }
+
+        // Rumus Brzycki
+        return round(($weight * 36) / (37 - $reps), 2);
     }
 
     // Event otomatis: Saat record dibuat atau diupdate, hitung 1RM-nya

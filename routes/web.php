@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgressGalleryController;
 use App\Http\Controllers\GoogleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminPRController;
 
 // Publik, gaperlu auth
 Route::get('/', [LeaderboardController::class, 'index'])->name('home');
@@ -56,4 +57,9 @@ Route::middleware('auth')->group(function () {
         Auth::user()->unreadNotifications->markAsRead();
         return back()->with('success', 'Semua notifikasi telah ditandai sudah dibaca.');
     })->name('notifications.markAsRead');
+
+    // Panel Verifikasi PR (Khusus Admin)
+    Route::get('/admin/verifications', [AdminPRController::class, 'index'])->name('admin.verifications.index');
+    Route::post('/admin/verifications/{id}/approve', [AdminPRController::class, 'approve'])->name('admin.verifications.approve');
+    Route::post('/admin/verifications/{id}/reject', [AdminPRController::class, 'reject'])->name('admin.verifications.reject');
 });

@@ -24,7 +24,7 @@
                     <input type="number" step="0.5" name="weight" placeholder="Contoh: 75" class="input input-bordered w-full" required min="1" />
                 </div>
                 <div class="form-control">
-                    <label class="label py-1"><span class="label-text font-semibold">Repetisi:</span></label>
+                    <label class="label py-1"><span class="label-text font-semibold">Repetisi (1-10):</span></label>
                     <input type="number" name="reps" placeholder="Contoh: 5" class="input input-bordered w-full" required min="1" max="10" />
                 </div>
             </div>
