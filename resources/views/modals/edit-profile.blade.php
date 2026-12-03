@@ -15,7 +15,7 @@
                 <div class="avatar placeholder mb-3">
                     <div class="w-20 h-20 rounded-full ring-2 ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden bg-neutral text-neutral-content">
                         @if(Auth::user()->avatar_path)
-                            <img src="{{ Storage::url(Auth::user()->avatar_path) }}" alt="{{ Auth::user()->name }}" class="object-cover w-full h-full" />
+                            <img src="{{ str_starts_with(Auth::user()->avatar_path, 'http') ? Auth::user()->avatar_path : Storage::url(Auth::user()->avatar_path) }}" alt="{{ Auth::user()->name }}" class="object-cover w-full h-full" />
                         @else
                             <span class="text-2xl font-black text-primary">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>
                         @endif

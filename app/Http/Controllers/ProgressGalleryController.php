@@ -46,7 +46,10 @@ class ProgressGalleryController extends Controller
         // 1. Simpan foto ke folder storage/app/public/progress
         // bawah in untuk lokal publik
         // $path = $request->file('image')->store('progress', 'public');
-        $path = $request->file('avatar')->store('avatars'); 
+        $path = $request->file('image')->store('progress');
+        if (!$path) {
+            return redirect()->back()->with('error', 'Gagal mengunggah foto progres ke penyimpanan cloud.');
+        }
 
         // 2. Simpan record galeri
         $user->progressGalleries()->create([
@@ -74,9 +77,9 @@ class ProgressGalleryController extends Controller
         $user = Auth::user();
         $photo = $user->progressGalleries()->findOrFail($id);
 
-        // Hapus file fisik dari storage
-        if ($photo->image_path && Storage::disk('public')->exists($photo->image_path)) {
-            Storage::disk('public')->delete($photo->image_path);
+        // Hapus file fisik dari storage aktif (Supabase S3 / Lokal)
+        if ($photo->image_path && !str_starts_with($photo->image_path, 'http')) {
+            Storage::delete($photo->image_path);
         }
 
         $photo->delete();
