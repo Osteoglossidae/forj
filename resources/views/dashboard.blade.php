@@ -52,14 +52,14 @@
             </div>
         </div>
 
-        <div class="flex gap-2">
-            <button onclick="edit_profile_modal.showModal()" class="btn btn-primary btn-sm gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+            <button onclick="edit_profile_modal.showModal()" class="btn btn-primary btn-sm gap-1 flex-1 sm:flex-none">
                 Edit Profil
             </button>
-            <a href="{{ route('progress.index') }}" class="btn btn-primary btn-sm gap-1">
+            <a href="{{ route('progress.index') }}" class="btn btn-primary btn-sm gap-1 flex-1 sm:flex-none">
                 Galeri Progres
             </a>
-            <a href="{{ route('home') }}" class="btn btn-ghost btn-sm gap-1">
+            <a href="{{ route('home') }}" class="btn btn-ghost btn-sm gap-1 w-full sm:w-auto">
                 ← Leaderboard
             </a>
         </div>
