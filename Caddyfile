@@ -1,0 +1,13 @@
+{
+    admin off
+}
+
+:80 {
+    root * /app/public
+    encode zstd gzip
+
+    # Routing otomatis Laravel melalui public/index.php
+    php_server {
+        try_files {path} /index.php?{query}
+    }
+}
