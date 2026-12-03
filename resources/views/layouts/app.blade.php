@@ -116,7 +116,7 @@
                 title="Buka Athlete Dashboard ({{ Auth::user()->name }})">
                     <div class="rounded-full w-8 sm:w-10 overflow-hidden ring-1 ring-base-300">
                         @if(Auth::user()->avatar_path)
-                            <img src="{{ asset('storage/' . Auth::user()->avatar_path) }}" alt="{{ Auth::user()->name }}" class="object-cover w-full h-full" />
+                            <img src="{{ str_starts_with(Auth::user()->avatar_path, 'http') ? Auth::user()->avatar_path : Storage::url(Auth::user()->avatar_path) }}" alt="{{ Auth::user()->name }}" class="object-cover w-full h-full" />
                         @else
                             <div class="bg-primary text-primary-content w-full h-full flex items-center justify-center">
                                 <span class="font-bold text-xs sm:text-sm">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>

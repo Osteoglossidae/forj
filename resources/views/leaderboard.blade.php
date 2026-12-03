@@ -134,11 +134,13 @@
                                 <div class="flex items-center gap-3">
                                     <div class="avatar placeholder">
                                         <div class="w-8 h-8 rounded-full overflow-hidden bg-neutral text-neutral-content ring-1 ring-base-300">
-                                            @if($row->avatar_path)
-                                                <img src="{{ asset('storage/' . $row->avatar_path) }}" alt="{{ $row->user_name }}" class="object-cover w-full h-full" />
-                                            @else
-                                                <span class="text-xs font-bold text-primary">{{ strtoupper(substr($row->user_name, 0, 2)) }}</span>
-                                            @endif
+                                            <div class="w-8 h-8 rounded-full overflow-hidden bg-neutral text-neutral-content ring-1 ring-base-300">
+                                                @if($row->avatar_path)
+                                                    <img src="{{ str_starts_with($row->avatar_path, 'http') ? $row->avatar_path : Storage::url($row->avatar_path) }}" alt="{{ $row->user_name }}" class="object-cover w-full h-full" />
+                                                @else
+                                                    <span class="text-xs font-bold text-primary">{{ strtoupper(substr($row->user_name, 0, 2)) }}</span>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                     <div>

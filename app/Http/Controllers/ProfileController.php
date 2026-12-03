@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
-
     public function update(Request $request)
     {
         $user = Auth::user();
+
         $validated = $request->validate([
             'name'          => ['required', 'string', 'max:255'],
             'gender'        => ['nullable', 'in:male,female'],
@@ -24,32 +24,41 @@ class ProfileController extends Controller
             'avatar.image'  => 'File harus berupa gambar.',
             'avatar.max'    => 'Ukuran foto maksimal adalah 2MB.',
         ]);
+
         $updateData = [
             'name'       => $validated['name'],
             'gender'     => $validated['gender'] ?? null,
             'age'        => $validated['age'] ?? null,
             'bodyweight' => $validated['bodyweight'] ?? null,
         ];
+
         // 1. Jika user mencentang hapus foto
         if ($request->boolean('remove_avatar')) {
-            if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
-                Storage::disk('public')->delete($user->avatar_path);
+            if ($user->avatar_path && !str_starts_with($user->avatar_path, 'http')) {
+                Storage::delete($user->avatar_path);
             }
             $updateData['avatar_path'] = null;
         }
+
         // 2. Jika user mengunggah foto baru
         if ($request->hasFile('avatar')) {
-            // Hapus foto lama jika ada
-            if ($user->avatar_path && Storage::disk('public')->exists($user->avatar_path)) {
-                Storage::disk('public')->delete($user->avatar_path);
+            // Hapus foto lama di disk aktif (mengikuti FILESYSTEM_DISK)
+            if ($user->avatar_path && !str_starts_with($user->avatar_path, 'http')) {
+                Storage::delete($user->avatar_path);
             }
-            // Simpan foto baru ke folder storage/app/public/avatars
-            // bawah ini adlaah publik
-            // $path = $request->file('avatar')->store('avatars', 'public');
-            $path = $request->file('avatar')->store('avatars'); 
+
+            // Simpan foto baru ke disk default (lokal di laptop / s3 Supabase di Vercel)
+            $path = $request->file('avatar')->store('avatars');
+
+            if (!$path) {
+                return redirect()->back()->with('error', 'Gagal mengunggah foto ke penyimpanan cloud.');
+            }
+
             $updateData['avatar_path'] = $path;
         }
+
         $user->update($updateData);
+
         return redirect()->back()->with('success', 'Profil dan foto berhasil diperbarui!');
     }
 }

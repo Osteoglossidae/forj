@@ -20,10 +20,14 @@
             <div class="relative group">
                 <div class="avatar placeholder">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full ring-2 ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden bg-neutral text-neutral-content">
-                        @if($user->avatar_path)
-                            <img src="{{ asset('storage/' . $user->avatar_path) }}" alt="{{ $user->name }}" class="object-cover w-full h-full" />
+                        @if(Auth::user()->avatar_path)
+                            <img src="{{ str_starts_with(Auth::user()->avatar_path, 'http') ? Auth::user()->avatar_path : Storage::url(Auth::user()->avatar_path) }}" 
+                                alt="{{ Auth::user()->name }}" 
+                                class="object-cover w-full h-full" />
                         @else
-                            <span class="text-2xl sm:text-3xl font-black text-primary">{{ strtoupper(substr($user->name, 0, 2)) }}</span>
+                            <div class="bg-primary text-primary-content w-full h-full flex items-center justify-center">
+                                <span class="font-bold text-xs sm:text-sm">{{ strtoupper(substr(Auth::user()->name, 0, 2)) }}</span>
+                            </div>
                         @endif
                     </div>
                 </div>
