@@ -34,22 +34,15 @@ class ProfileController extends Controller
 
         // 1. Jika user mencentang hapus foto
         if ($request->boolean('remove_avatar')) {
-            if ($user->avatar_path && !str_starts_with($user->avatar_path, 'http')) {
-                Storage::delete($user->avatar_path);
-            }
+            $this->deleteStoredAvatar($user->avatar_path);
             $updateData['avatar_path'] = null;
         }
 
         // 2. Jika user mengunggah foto baru
         if ($request->hasFile('avatar')) {
-            // Hapus foto lama di disk aktif (mengikuti FILESYSTEM_DISK)
-            if ($user->avatar_path && !str_starts_with($user->avatar_path, 'http')) {
-                Storage::delete($user->avatar_path);
-            }
+            $this->deleteStoredAvatar($user->avatar_path);
 
-            // Simpan foto baru ke disk default (lokal di laptop / s3 Supabase di Vercel)
             $path = $request->file('avatar')->store('avatars');
-
             if (!$path) {
                 return redirect()->back()->with('error', 'Gagal mengunggah foto ke penyimpanan cloud.');
             }
@@ -60,5 +53,45 @@ class ProfileController extends Controller
         $user->update($updateData);
 
         return redirect()->back()->with('success', 'Profil dan foto berhasil diperbarui!');
+    }
+
+    public function updateAvatar(Request $request)
+    {
+        $request->validate([
+            'avatar' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maks. 2MB
+        ], [
+            'avatar.required' => 'Pilih file foto terlebih dahulu.',
+            'avatar.image'    => 'File harus berupa gambar.',
+            'avatar.max'      => 'Ukuran foto maksimal adalah 2MB.',
+        ]);
+
+        $user = Auth::user();
+        $this->deleteStoredAvatar($user->avatar_path);
+
+        $path = $request->file('avatar')->store('avatars');
+        if (!$path) {
+            return redirect()->back()->with('error', 'Gagal mengunggah foto ke penyimpanan cloud.');
+        }
+
+        $user->update(['avatar_path' => $path]);
+
+        return redirect()->back()->with('success', 'Foto profil berhasil diperbarui!');
+    }
+
+    public function deleteAvatar()
+    {
+        $user = Auth::user();
+        $this->deleteStoredAvatar($user->avatar_path);
+
+        $user->update(['avatar_path' => null]);
+
+        return redirect()->back()->with('success', 'Foto profil berhasil dihapus!');
+    }
+
+    private function deleteStoredAvatar(?string $path): void
+    {
+        if ($path && !str_starts_with($path, 'http')) {
+            Storage::delete($path);
+        }
     }
 }
