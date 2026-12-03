@@ -2,7 +2,7 @@
     <div class="modal-box">
         <h3 class="font-bold text-lg mb-2">Catat PR Baru</h3>
         <p class="text-xs text-base-content/60 mb-4">
-            Estimasi 1RM akan dihitung otomatis di backend menggunakan Epley Formula.
+            Estimasi 1RM akan dihitung otomatis di backend menggunakan Brzycki Formula.
         </p>
 
         <form method="POST" action="{{ route('records.store') }}">
@@ -35,7 +35,8 @@
                 </label>
                 <input type="number" step="0.1" name="bodyweight_at_lift" 
                     value="{{ Auth::user()->bodyweight ?? '' }}" 
-                    class="input input-bordered w-full" />
+                    class="input input-bordered w-full" 
+                    required />
             </div>
 
             <div class="form-control mb-3">

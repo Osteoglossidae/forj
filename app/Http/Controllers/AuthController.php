@@ -52,17 +52,16 @@ class AuthController extends Controller
             'gender'     => ['nullable', 'in:male,female'],
             'age'        => ['nullable', 'integer', 'min:10', 'max:100'],
             'avatar'     => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'], // Maksimal 2MB
-            [
+        ], [
             'avatar.image' => 'File harus berupa gambar.',
             'avatar.mimes' => 'Format foto harus berupa JPEG, PNG, JPG, atau WEBP.',
             'avatar.max'   => 'Ukuran foto maksimal adalah 2MB.',
-            ]
         ]);
 
-        //simpan pp jika user nge upload
+        // Simpan pp ke disk aktif (Supabase S3 di Vercel / lokal di laptop)
         $avatarPath = null;
         if ($request->hasFile('avatar')) {
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+            $avatarPath = $request->file('avatar')->store('avatars');
         }
 
         $user = User::create([

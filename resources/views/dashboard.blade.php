@@ -209,8 +209,8 @@
 
 @endsection
 
+
 @push('scripts')
-    @push('scripts')
     <!-- Chart.js Library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Script Khusus Dashboard -->

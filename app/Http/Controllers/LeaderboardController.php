@@ -28,16 +28,18 @@ class LeaderboardController extends Controller
         $gender      = $request->query('gender');
         $weightClass = $request->query('weight_class');
 
-        $orderColumn = ($sortBy === 'ratio') ? 'bw_ratio' : 'calculated_1rm';
+        $ratioExpression = 'ROUND(calculated_1rm / NULLIF(bodyweight_at_lift, 0), 2)';
+        $windowOrderExpr = ($sortBy === 'ratio') ? $ratioExpression : 'calculated_1rm';
+        $orderColumn     = ($sortBy === 'ratio') ? 'bw_ratio' : 'calculated_1rm';
 
         // Subquery: Ambil 1 angkatan terbaik per user menggunakan ROW_NUMBER()
         $subquery = PersonalRecord::query()
             ->select([
                 'personal_records.*',
-                DB::raw('ROUND(calculated_1rm / NULLIF(bodyweight_at_lift, 0), 2) as bw_ratio'),
+                DB::raw("{$ratioExpression} as bw_ratio"),
                 DB::raw("ROW_NUMBER() OVER (
                     PARTITION BY personal_records.user_id 
-                    ORDER BY {$orderColumn} DESC, achieved_at ASC
+                    ORDER BY {$windowOrderExpr} DESC, achieved_at ASC
                 ) as rn")
             ])
             ->where('personal_records.exercise_id', $currentExercise->id)

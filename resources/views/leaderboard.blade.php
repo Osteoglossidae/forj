@@ -224,7 +224,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center py-10 text-base-content/50">
+                            <td colspan="9" class="text-center py-10 text-base-content/50">
                                 Belum ada angkatan yang tercatat untuk gerakan ini. Jadilah yang pertama! 🏆
                             </td>
                         </tr>

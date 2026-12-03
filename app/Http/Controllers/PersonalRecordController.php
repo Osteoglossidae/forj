@@ -58,7 +58,6 @@ class PersonalRecordController extends Controller
 
         // Validasi Input Form
         $validated = $request->validate([
-            'exercise_id'        => 'required|exists:exercises,id',
             'weight'             => 'required|numeric|min:1|max:1000',
             'reps'               => 'required|integer|min:1|max:10',
             'bodyweight_at_lift' => 'required|numeric|min:20|max:300',
@@ -66,10 +65,7 @@ class PersonalRecordController extends Controller
             'youtube_url'        => 'required|url|max:255',
         ]);
 
-        // Simpan perubahan
-        // calculated_1rm akan OTOMATIS dihitung ulang oleh model PersonalRecord!
         $record->update([
-            'exercise_id'        => $validated['exercise_id'],
             'weight'             => $validated['weight'],
             'reps'               => $validated['reps'],
             'bodyweight_at_lift' => $validated['bodyweight_at_lift'] ?? $record->bodyweight_at_lift,
