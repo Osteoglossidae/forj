@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:php8.3-bookworm
+FROM dunglas/frankenphp:php8.4-bookworm
 
 # Install dependensi sistem & ekstensi PHP yang dibutuhkan Laravel & PostgreSQL
 RUN apt-get update && apt-get install -y \
