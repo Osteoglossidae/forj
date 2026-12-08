@@ -6,7 +6,7 @@
 
 A Laravel-based strength tracking and competitive leaderboard web application featuring automatic **1RM estimation (Brzycki)**, a private progress gallery, and an admin verification workflow to maintain leaderboard integrity.
 
-[**Live App (`forj-nine.vercel.app`)**](https://forj-nine.vercel.app)
+[**Live App (`forj.web.id`)**](https://forj.web.id)
 
 [Features](#features) •
 [Verification Flow](#verification-flow) •
@@ -77,18 +77,61 @@ A Laravel-based strength tracking and competitive leaderboard web application fe
 
 ---
 
+
 ## Verification Flow
 
-```mermaid
-flowchart LR
-    A["Athlete Logs PR<br/>(Weight, Reps, Video)"] --> B["Calculate 1RM<br/>(Brzycki Formula)"]
-    B --> C["Status: Pending<br/>& Admin Notification"]
-    C --> D{"Admin Review"}
-    D -- "Approve" --> E["Published on<br/>Leaderboard"]
-    D -- "Reject" --> F["Rejected /<br/>Personal Log Only"]
+1. **Athlete Logs PR**
+   - Submit weight, reps, and video.
+
+2. **Calculate 1RM**
+   - Automatically calculate 1RM using the Brzycki Formula.
+
+3. **Pending Verification**
+   - Submission status changes to Pending.
+   - Admin receives a notification.
+
+4. **Admin Review**
+   - **Approve:** PR is published on the leaderboard.
+   - **Reject:** PR remains in the personal log only.
+
+### Workflow Diagram
+
+```text
++----------------------+
+|   Athlete Logs PR    |
+|  (Weight, Reps, Video)|
++----------------------+
+           |
+           v
++----------------------+
+|    Calculate 1RM     |
+|   Brzycki Formula    |
++----------------------+
+           |
+           v
++----------------------+
+|   Pending Review     |
+|  Admin Notification  |
++----------------------+
+           |
+           v
+     +-----------+
+     |   Admin   |
+     |   Review  |
+     +-----------+
+       /       \
+  Approve      Reject
+     |           |
+     v           v
++-----------+ +----------------+
+| Published | | Personal Log   |
+|    on     | |     Only       |
+|Leaderboard| +----------------+
++-----------+
 ```
 
 ---
+
 
 ## Local Setup
 
